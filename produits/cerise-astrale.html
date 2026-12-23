@@ -6,42 +6,34 @@
 <title>Cerise Astrale — Maison Éclipse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-<nav class="nav nav--dark-bg" role="navigation" aria-label="Navigation principale">
-  <a href="../index.html" class="nav-brand">Maison Éclipse</a>
-  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<nav class="nav nav--dark" role="navigation" aria-label="Navigation principale">
+  <a href="../index.html"><img class="nav-logo" src="../marque/logo/embleme-clair.svg" alt="Maison Éclipse"></a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="../collection.html" class="active">Collection</a></li>
     <li><a href="../la-maison.html">La Maison</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
   </ul>
 </nav>
 
 <section class="product-hero">
   <div class="product-hero-inner">
-    <img class="product-hero-img reveal" src="../images/cerise-astrale.png" alt="Cerise Astrale" width="200" height="547">
+    <img class="product-hero-img reveal" src="../images/cerise-astrale.png" alt="Cerise Astrale" width="220" height="602">
     <div class="product-hero-info">
+      <p class="section-eyebrow reveal">Extrait de parfum</p>
       <h1 class="reveal">Cerise Astrale</h1>
       <p class="product-hero-tagline reveal">Gourmand, cerise, vanille</p>
-      <p class="product-hero-meta reveal">50 ml · Extrait de parfum · 30 €</p>
+      <p class="product-hero-meta reveal">50 ml · Extrait de parfum</p>
+      <p class="product-hero-price reveal">30 €</p>
       <div class="product-notes reveal">
-        <div class="product-note">
-          <span class="product-note-label">Tête</span>
-          <span class="product-note-value">Cerise, fruits rouges, coco</span>
-        </div>
-        <div class="product-note">
-          <span class="product-note-label">Cœur</span>
-          <span class="product-note-value">Chantilly, sucre roux</span>
-        </div>
-        <div class="product-note">
-          <span class="product-note-label">Fond</span>
-          <span class="product-note-value">Vanille, musc, tonka, ambre</span>
-        </div>
+        <div class="product-note"><span class="product-note-label">Tête</span><span class="product-note-value">Cerise, fruits rouges, coco</span></div>
+        <div class="product-note"><span class="product-note-label">Cœur</span><span class="product-note-value">Chantilly, sucre roux</span></div>
+        <div class="product-note"><span class="product-note-label">Fond</span><span class="product-note-value">Vanille, musc, tonka, ambre</span></div>
       </div>
     </div>
   </div>
@@ -49,23 +41,21 @@
 
 <section class="product-description">
   <div class="product-description-inner">
-    <h2 class="reveal">L'étoile gourmande</h2>
-    <p class="reveal">Cerise Astrale commence par un éclat de cerise franche, presque confite, adoucie par la noix de coco. Le cœur tourne au dessert : chantilly et sucre roux, sans jamais devenir lourd. Le fond vanillé et ambré prolonge ce plaisir pendant des heures, comme un souvenir de douceur qui refuse de s'éteindre.</p>
+    <h2 class="reveal">Un dessert sous les étoiles</h2>
+    <p class="reveal">Cerise Astrale s'ouvre sur une cerise éclatante, juteuse, enrobée de fruits rouges et d'une note de coco. Le cœur est un nuage de chantilly et de sucre roux, gourmand sans excès. Le fond ancre tout ça dans une vanille chaude, rehaussée de tonka et d'ambre : un sillage doux qui dure et dure.</p>
   </div>
 </section>
 
-<section class="product-cta">
-  <a href="../collection.html" class="reveal">Voir la collection</a>
-</section>
+<section class="product-cta"><a href="../collection.html" class="btn btn--outline-light reveal">Voir la collection</a></section>
 
 <footer class="footer">
-  <div class="footer-line"></div>
-  <p class="footer-brand">Maison Éclipse</p>
-  <div class="footer-links">
-    <a href="../collection.html">Collection</a>
-    <a href="../la-maison.html">La Maison</a>
+  <div class="footer-inner">
+    <div class="footer-col"><h4>Collection</h4><a href="santal-lunaire.html">Santal Lunaire</a><a href="rouge-minuit.html">Rouge Minuit</a><a href="cerise-astrale.html">Cerise Astrale</a><a href="peche-soleil.html">Pêche Soleil</a></div>
+    <div class="footer-col"><h4>Maison Éclipse</h4><a href="../la-maison.html">Notre histoire</a><a href="../index.html#contact">Contact</a></div>
+    <div class="footer-col"><h4>Informations</h4><p>Extrait de parfum 30 %</p><p>50 ml · 30 €</p><p>Livraison France &amp; Belgique</p></div>
   </div>
-  <p class="footer-copy">&copy; Maison Éclipse</p>
+  <img class="footer-logo" src="../marque/logo/embleme-clair.svg" alt="" aria-hidden="true">
+  <div class="footer-bottom"><p class="footer-copy">&copy; Maison Éclipse</p></div>
 </footer>
 
 <script>
@@ -73,7 +63,7 @@ const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.
 toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
 if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.15});
+  const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 </script>

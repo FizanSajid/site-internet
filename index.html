@@ -6,229 +6,233 @@
 <title>Maison Éclipse — Extrait de Parfum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
-/* ── HOME HERO ── */
 .hero{
-  position:relative;height:100vh;min-height:650px;
+  position:relative;min-height:100vh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:var(--creme);overflow:hidden;
+  background:var(--creme);overflow:hidden;padding:6rem 2rem 4rem;
 }
-.hero-label{
-  font-size:.65rem;letter-spacing:.4em;font-weight:400;
-  text-transform:uppercase;color:var(--text-light);
-  margin-bottom:3rem;
-}
-.hero-bottles{
-  display:flex;align-items:flex-end;justify-content:center;
-  gap:clamp(8px,2vw,24px);
-}
-.hero-bottle{
-  display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94);
-}
-.hero-bottle img{
-  width:clamp(70px,10vw,120px);height:auto;
-}
-.hero-bottle:nth-child(1){transform:translateY(-6px)}
+.hero-logo{width:clamp(60px,10vw,90px);height:auto;margin-bottom:2rem;opacity:.9}
+.hero-bottles{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,20px)}
+.hero-bottle{display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.hero-bottle img{width:clamp(65px,9vw,110px);height:auto}
+.hero-bottle:nth-child(1){transform:translateY(-4px)}
 .hero-bottle:nth-child(2){transform:translateY(0)}
-.hero-bottle:nth-child(3){transform:translateY(-3px)}
-.hero-bottle:nth-child(4){transform:translateY(-8px)}
-.hero-bottle:hover{
-  transform:translateY(-25px) scale(1.04)!important;
-}
-.hero-title{
-  margin-top:3.5rem;
-  font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:300;letter-spacing:.12em;
-  color:var(--text);
-}
-.hero-sub{
-  margin-top:.6rem;
-  font-size:.7rem;letter-spacing:.3em;font-weight:400;
-  text-transform:uppercase;color:var(--text-light);
-}
-.hero-scroll{
-  position:absolute;bottom:3rem;
-  font-size:.6rem;letter-spacing:.2em;font-weight:400;
-  text-transform:uppercase;color:var(--text-light);
-  display:flex;flex-direction:column;align-items:center;gap:.8rem;
-}
-.hero-scroll-line{width:1px;height:30px;background:linear-gradient(to bottom,rgba(0,0,0,.15),transparent)}
+.hero-bottle:nth-child(3){transform:translateY(-2px)}
+.hero-bottle:nth-child(4){transform:translateY(-6px)}
+.hero-bottle:hover{transform:translateY(-20px) scale(1.04)!important}
+.hero-title{margin-top:2.5rem;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:300;letter-spacing:.1em;color:var(--text)}
+.hero-sub{margin-top:.4rem;font-family:var(--sans);font-size:.65rem;letter-spacing:.25em;font-weight:500;text-transform:uppercase;color:var(--gris)}
+.hero-cta{margin-top:2.5rem}
 
-/* ── TRANSITION ── */
-.transition-section{
-  height:60vh;
-  background:linear-gradient(to bottom,var(--creme) 0%,#f0ece4 20%,#d4cec2 45%,#8a847d 65%,#3a3530 82%,var(--noir) 100%);
-}
+.transition-section{height:50vh;background:linear-gradient(to bottom,var(--creme) 0%,#ebe6dc 25%,#c4bba8 50%,#6B6560 75%,var(--noir) 100%)}
 
-/* ── MAISON INTRO ── */
-.intro{
-  padding:12rem 2rem;text-align:center;
-  background:var(--noir);
-}
-.intro-eyebrow{
-  font-size:.6rem;letter-spacing:.35em;font-weight:400;
-  text-transform:uppercase;color:#6B6560;margin-bottom:2rem;
-}
-.intro h2{
-  font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:300;line-height:1.4;
-  letter-spacing:.04em;color:#e8e4de;max-width:500px;margin:0 auto;
-}
-.intro p{
-  margin-top:2rem;font-size:clamp(.85rem,1.6vw,1rem);font-weight:300;
-  line-height:2;color:#8a847d;max-width:420px;margin-left:auto;margin-right:auto;
-}
+.intro{padding:8rem 2rem;text-align:center;background:var(--noir)}
+.intro h2{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:300;line-height:1.4;letter-spacing:.04em;color:#e8e4de;max-width:480px;margin:0 auto}
+.intro p{margin-top:1.5rem;font-size:clamp(.85rem,1.6vw,1rem);font-weight:300;line-height:2;font-family:var(--serif);color:var(--gris);max-width:400px;margin-left:auto;margin-right:auto}
 
-/* ── COLLECTION PREVIEW ── */
-.preview{padding:4rem 2rem 12rem;background:var(--noir)}
-.preview-title{
-  text-align:center;margin-bottom:6rem;
-  font-size:.65rem;letter-spacing:.35em;font-weight:400;
-  text-transform:uppercase;color:#6B6560;
-}
+.preview{padding:3rem 2rem 8rem;background:var(--noir)}
+.preview-cta{text-align:center;margin-top:3rem}
 
-/* ── CLOSING ── */
-.closing{
-  padding:10rem 2rem;text-align:center;
-  background:var(--noir);
-  border-top:1px solid rgba(255,255,255,.03);
-}
-.closing h2{
-  font-size:clamp(1.4rem,3vw,2.2rem);font-weight:300;letter-spacing:.06em;
-  color:#e8e4de;
-}
-.closing p{
-  margin-top:1.2rem;font-size:clamp(.82rem,1.5vw,.95rem);font-weight:300;
-  color:#6B6560;
-}
-.closing-link{
-  margin-top:3rem;display:inline-block;
-  font-size:.65rem;letter-spacing:.25em;font-weight:400;
-  color:#a09a93;text-transform:uppercase;
-  padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.1);
-  transition:all .4s;
-}
-.closing-link:hover{border-color:rgba(255,255,255,.3);color:#e8e4de}
+.benefits{padding:5rem 2rem;background:var(--creme-dark)}
+.benefits-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;text-align:center}
+@media(max-width:700px){.benefits-grid{grid-template-columns:1fr;gap:2rem}}
+.benefit h3{font-size:clamp(1rem,1.8vw,1.2rem);font-weight:300;letter-spacing:.04em;color:var(--text);margin-bottom:.6rem}
+.benefit p{font-family:var(--serif);font-size:.88rem;font-weight:300;color:var(--gris-dark);line-height:1.8}
+.benefit-number{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--gold);margin-bottom:.5rem}
+
+.closing{padding:6rem 2rem;text-align:center;background:var(--creme)}
+.closing h2{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:300;letter-spacing:.06em;color:var(--text);margin-bottom:.8rem}
+.closing p{font-family:var(--serif);font-size:.9rem;font-weight:300;color:var(--gris-dark)}
 </style>
 </head>
 <body>
 
 <nav class="nav nav--light" role="navigation" aria-label="Navigation principale">
-  <a href="index.html" class="nav-brand">Maison Éclipse</a>
+  <a href="index.html"><img class="nav-logo" src="marque/logo/embleme-sombre.svg" alt="Maison Éclipse"></a>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
     <li><a href="collection.html">Collection</a></li>
     <li><a href="la-maison.html">La Maison</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
+<div class="trust-bar">
+  <span class="trust-item">Extrait de parfum 30 %</span>
+  <span class="trust-item">50 ml</span>
+  <span class="trust-item">Livraison France &amp; Belgique</span>
+</div>
+
 <section class="hero">
-  <p class="hero-label">Extrait de parfum</p>
+  <img class="hero-logo" src="marque/logo/embleme-sombre.svg" alt="" aria-hidden="true">
   <div class="hero-bottles">
-    <a href="produits/santal-lunaire.html" class="hero-bottle"><img src="images/santal-lunaire.png" alt="Santal Lunaire" width="120" height="328"></a>
-    <a href="produits/rouge-minuit.html" class="hero-bottle"><img src="images/rouge-minuit.png" alt="Rouge Minuit" width="120" height="328"></a>
-    <a href="produits/cerise-astrale.html" class="hero-bottle"><img src="images/cerise-astrale.png" alt="Cerise Astrale" width="120" height="328"></a>
-    <a href="produits/peche-soleil.html" class="hero-bottle"><img src="images/peche-soleil.png" alt="Pêche Soleil" width="120" height="328"></a>
+    <a href="produits/santal-lunaire.html" class="hero-bottle"><img src="images/santal-lunaire.png" alt="Santal Lunaire" width="110" height="301"></a>
+    <a href="produits/rouge-minuit.html" class="hero-bottle"><img src="images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301"></a>
+    <a href="produits/cerise-astrale.html" class="hero-bottle"><img src="images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301"></a>
+    <a href="produits/peche-soleil.html" class="hero-bottle"><img src="images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301"></a>
   </div>
   <h1 class="hero-title">Maison Éclipse</h1>
-  <p class="hero-sub">30 % de concentration</p>
-  <div class="hero-scroll" aria-hidden="true">
-    <span>Découvrir</span>
-    <div class="hero-scroll-line"></div>
-  </div>
+  <p class="hero-sub">Extrait de parfum</p>
+  <a href="collection.html" class="btn btn--outline hero-cta">Découvrir la collection</a>
 </section>
 
 <div class="transition-section" aria-hidden="true"></div>
 
 <section class="intro">
-  <p class="intro-eyebrow reveal">Notre histoire</p>
+  <p class="section-eyebrow reveal">Notre histoire</p>
   <h2 class="reveal">Il faut deux astres<br>pour faire une éclipse</h2>
-  <p class="reveal">Nos extraits de parfum, concentrés à 30 %, capturent ce moment où la lumière se transforme.</p>
+  <p class="reveal">Nos extraits de parfum, concentrés à 30 %, capturent ce moment rare où la lumière se transforme.</p>
 </section>
 
 <section class="preview">
-  <p class="preview-title reveal">La collection</p>
+  <p class="section-eyebrow reveal">La collection</p>
   <div class="collection-grid">
     <a href="produits/santal-lunaire.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/santal-lunaire.png" alt="Santal Lunaire" width="140" height="383" loading="lazy"></div>
+      <img class="product-card-img" src="images/santal-lunaire.png" alt="Santal Lunaire" width="110" height="301" loading="lazy">
       <h3>Santal Lunaire</h3>
       <p class="product-card-tagline">Boisé, poudré, crémeux</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/rouge-minuit.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="140" height="383" loading="lazy"></div>
+    <a href="produits/rouge-minuit.html" class="product-card reveal reveal-delay-1">
+      <img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301" loading="lazy">
       <h3>Rouge Minuit</h3>
       <p class="product-card-tagline">Fruité, rosé, épicé</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/cerise-astrale.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="140" height="383" loading="lazy"></div>
+    <a href="produits/cerise-astrale.html" class="product-card reveal reveal-delay-2">
+      <img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301" loading="lazy">
       <h3>Cerise Astrale</h3>
       <p class="product-card-tagline">Gourmand, cerise, vanille</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/peche-soleil.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="140" height="383" loading="lazy"></div>
+    <a href="produits/peche-soleil.html" class="product-card reveal reveal-delay-3">
+      <img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301" loading="lazy">
       <h3>Pêche Soleil</h3>
       <p class="product-card-tagline">Tropical, sucré, solaire</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
   </div>
+  <div class="preview-cta reveal">
+    <a href="collection.html" class="btn btn--outline-light">Voir toute la collection</a>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefits-grid">
+    <div class="benefit reveal">
+      <div class="benefit-number">30 %</div>
+      <h3>Concentration maximale</h3>
+      <p>Nos extraits de parfum tiennent toute la journée grâce à leur concentration exceptionnelle.</p>
+    </div>
+    <div class="benefit reveal reveal-delay-1">
+      <div class="benefit-number">50 ml</div>
+      <h3>Format généreux</h3>
+      <p>Un flacon qui accompagne chaque moment, sans compromis sur la quantité.</p>
+    </div>
+    <div class="benefit reveal reveal-delay-2">
+      <div class="benefit-number">4</div>
+      <h3>Créations</h3>
+      <p>Quatre univers olfactifs, du santal crémeux aux fruits solaires.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <p class="section-eyebrow section-eyebrow--light reveal" style="color:var(--gris)">Questions fréquentes</p>
+  <div class="faq-grid">
+    <div class="faq-item reveal">
+      <h3>Quelle est la différence avec une eau de parfum ?</h3>
+      <p>Nos extraits sont concentrés à 30 %, contre 15 à 20 % pour une eau de parfum. Le sillage est plus profond et la tenue beaucoup plus longue.</p>
+    </div>
+    <div class="faq-item reveal">
+      <h3>Où livrez-vous ?</h3>
+      <p>Nous livrons en France métropolitaine, en Belgique et dans les pays francophones voisins.</p>
+    </div>
+    <div class="faq-item reveal">
+      <h3>Comment choisir son parfum ?</h3>
+      <p>Chaque fiche produit détaille les notes de tête, de cœur et de fond. Pour un premier achat, Santal Lunaire plaît au plus grand nombre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <p class="section-eyebrow reveal" style="color:var(--gris)">Contact</p>
+  <h2 class="reveal">Une question ?</h2>
+  <p class="reveal">Écrivez-nous, nous répondons sous 24 heures.</p>
+  <form class="contact-form reveal" onsubmit="return false">
+    <input type="text" placeholder="Votre nom" aria-label="Votre nom">
+    <input type="email" placeholder="Votre email" aria-label="Votre email">
+    <textarea placeholder="Votre message" aria-label="Votre message"></textarea>
+    <button type="submit" class="btn btn--solid">Envoyer</button>
+  </form>
 </section>
 
 <section class="closing">
   <h2 class="reveal">Quatre extraits, une éclipse</h2>
   <p class="reveal">Chaque flacon capture un moment de lumière.</p>
-  <a href="la-maison.html" class="closing-link reveal">Découvrir la maison</a>
 </section>
 
 <footer class="footer">
-  <div class="footer-line"></div>
-  <p class="footer-brand">Maison Éclipse</p>
-  <div class="footer-links">
-    <a href="collection.html">Collection</a>
-    <a href="la-maison.html">La Maison</a>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Collection</h4>
+      <a href="produits/santal-lunaire.html">Santal Lunaire</a>
+      <a href="produits/rouge-minuit.html">Rouge Minuit</a>
+      <a href="produits/cerise-astrale.html">Cerise Astrale</a>
+      <a href="produits/peche-soleil.html">Pêche Soleil</a>
+    </div>
+    <div class="footer-col">
+      <h4>Maison Éclipse</h4>
+      <a href="la-maison.html">Notre histoire</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <p>Extrait de parfum 30 %</p>
+      <p>50 ml · 30 €</p>
+      <p>Livraison France &amp; Belgique</p>
+    </div>
   </div>
-  <p class="footer-copy">&copy; Maison Éclipse</p>
+  <img class="footer-logo" src="marque/logo/embleme-clair.svg" alt="" aria-hidden="true">
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; Maison Éclipse</p>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
-
 const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav');
 toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
 
 const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-
 if(!reduced){
   ScrollTrigger.create({
-    trigger:'.transition-section',
-    start:'top 80%',
-    onEnter:()=>{nav.classList.remove('nav--light');nav.classList.add('nav--dark-bg')},
-    onLeaveBack:()=>{nav.classList.remove('nav--dark-bg');nav.classList.add('nav--light')}
+    trigger:'.transition-section',start:'top 80%',
+    onEnter:()=>{nav.classList.remove('nav--light','nav--scrolled');nav.classList.add('nav--dark')},
+    onLeaveBack:()=>{nav.classList.remove('nav--dark');nav.classList.add('nav--light')}
   });
-
-  gsap.to('.hero-bottles',{
-    y:-30,ease:'none',
-    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}
+  ScrollTrigger.create({
+    trigger:'.benefits',start:'top 80%',
+    onEnter:()=>{nav.classList.remove('nav--dark');nav.classList.add('nav--scrolled')},
+    onLeaveBack:()=>{nav.classList.remove('nav--scrolled');nav.classList.add('nav--dark')}
   });
-
-  const observer=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
-  },{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  gsap.to('.hero-bottles',{y:-20,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 }else{
-  document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('visible')});
-  nav.classList.add('nav--dark-bg');
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 }
 </script>
 </body>

@@ -6,52 +6,53 @@
 <title>Collection — Maison Éclipse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<nav class="nav nav--dark-bg" role="navigation" aria-label="Navigation principale">
-  <a href="index.html" class="nav-brand">Maison Éclipse</a>
+<nav class="nav nav--dark" role="navigation" aria-label="Navigation principale">
+  <a href="index.html"><img class="nav-logo" src="marque/logo/embleme-clair.svg" alt="Maison Éclipse"></a>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
     <li><a href="collection.html" class="active">Collection</a></li>
     <li><a href="la-maison.html">La Maison</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
   </ul>
 </nav>
 
 <header class="page-header">
-  <p style="font-size:.6rem;letter-spacing:.35em;font-weight:400;text-transform:uppercase;color:#6B6560;margin-bottom:2rem">Quatre extraits de parfum</p>
+  <p class="section-eyebrow">Quatre extraits de parfum</p>
   <h1>Collection</h1>
 </header>
 
-<section class="collection">
+<section class="collection-section">
   <div class="collection-grid">
     <a href="produits/santal-lunaire.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/santal-lunaire.png" alt="Santal Lunaire" width="140" height="383" loading="lazy"></div>
+      <img class="product-card-img" src="images/santal-lunaire.png" alt="Santal Lunaire" width="110" height="301" loading="lazy">
       <h3>Santal Lunaire</h3>
       <p class="product-card-tagline">Boisé, poudré, crémeux</p>
       <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/rouge-minuit.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="140" height="383" loading="lazy"></div>
+    <a href="produits/rouge-minuit.html" class="product-card reveal reveal-delay-1">
+      <img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301" loading="lazy">
       <h3>Rouge Minuit</h3>
       <p class="product-card-tagline">Fruité, rosé, épicé</p>
       <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/cerise-astrale.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="140" height="383" loading="lazy"></div>
+    <a href="produits/cerise-astrale.html" class="product-card reveal reveal-delay-2">
+      <img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301" loading="lazy">
       <h3>Cerise Astrale</h3>
       <p class="product-card-tagline">Gourmand, cerise, vanille</p>
       <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/peche-soleil.html" class="product-card reveal">
-      <div class="product-card-img-wrap"><img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="140" height="383" loading="lazy"></div>
+    <a href="produits/peche-soleil.html" class="product-card reveal reveal-delay-3">
+      <img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301" loading="lazy">
       <h3>Pêche Soleil</h3>
       <p class="product-card-tagline">Tropical, sucré, solaire</p>
       <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
@@ -61,13 +62,13 @@
 </section>
 
 <footer class="footer">
-  <div class="footer-line"></div>
-  <p class="footer-brand">Maison Éclipse</p>
-  <div class="footer-links">
-    <a href="collection.html">Collection</a>
-    <a href="la-maison.html">La Maison</a>
+  <div class="footer-inner">
+    <div class="footer-col"><h4>Collection</h4><a href="produits/santal-lunaire.html">Santal Lunaire</a><a href="produits/rouge-minuit.html">Rouge Minuit</a><a href="produits/cerise-astrale.html">Cerise Astrale</a><a href="produits/peche-soleil.html">Pêche Soleil</a></div>
+    <div class="footer-col"><h4>Maison Éclipse</h4><a href="la-maison.html">Notre histoire</a><a href="index.html#contact">Contact</a></div>
+    <div class="footer-col"><h4>Informations</h4><p>Extrait de parfum 30 %</p><p>50 ml · 30 €</p><p>Livraison France &amp; Belgique</p></div>
   </div>
-  <p class="footer-copy">&copy; Maison Éclipse</p>
+  <img class="footer-logo" src="marque/logo/embleme-clair.svg" alt="" aria-hidden="true">
+  <div class="footer-bottom"><p class="footer-copy">&copy; Maison Éclipse</p></div>
 </footer>
 
 <script>
@@ -75,7 +76,7 @@ const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.
 toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
 if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.15});
+  const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 </script>
