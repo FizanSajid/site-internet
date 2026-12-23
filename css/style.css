@@ -104,7 +104,7 @@ img{max-width:100%;height:auto;display:block}
 }
 .product-card:hover{transform:translateY(-8px)}
 .product-card-img{
-  width:200px;height:auto;margin-bottom:1.5rem;
+  width:clamp(100px,18vw,150px);height:auto;margin-bottom:1.5rem;
   filter:drop-shadow(0 20px 40px rgba(0,0,0,.4));
   transition:filter .4s;
 }
@@ -144,7 +144,7 @@ img{max-width:100%;height:auto;display:block}
   .product-hero-inner{grid-template-columns:1fr;text-align:center}
 }
 .product-hero-img{
-  width:100%;max-width:350px;margin:0 auto;
+  width:100%;max-width:240px;margin:0 auto;
   filter:drop-shadow(0 30px 60px rgba(0,0,0,.5));
 }
 .product-hero-info h1{

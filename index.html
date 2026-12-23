@@ -35,15 +35,24 @@
   display:flex;align-items:flex-end;justify-content:center;gap:clamp(-10px,1vw,10px);
   margin-bottom:2rem;
 }
-.bottles-hero img{
-  width:clamp(80px,12vw,140px);height:auto;
+.bottles-hero a{
+  display:block;
+  transition:transform .4s cubic-bezier(.25,.46,.45,.94), filter .4s;
   filter:drop-shadow(0 15px 30px rgba(0,0,0,.15));
-  transition:transform .4s;
+  cursor:pointer;
 }
-.bottles-hero img:nth-child(1){transform:rotate(-4deg) translateY(-10px)}
-.bottles-hero img:nth-child(2){transform:rotate(-1deg) translateY(0)}
-.bottles-hero img:nth-child(3){transform:rotate(1deg) translateY(-5px)}
-.bottles-hero img:nth-child(4){transform:rotate(4deg) translateY(-12px)}
+.bottles-hero a img{
+  width:clamp(80px,12vw,140px);height:auto;
+}
+.bottles-hero a:nth-child(1){transform:rotate(-4deg) translateY(-10px)}
+.bottles-hero a:nth-child(2){transform:rotate(-1deg) translateY(0)}
+.bottles-hero a:nth-child(3){transform:rotate(1deg) translateY(-5px)}
+.bottles-hero a:nth-child(4){transform:rotate(4deg) translateY(-12px)}
+.bottles-hero a:hover{
+  transform:rotate(0deg) translateY(-35px) scale(1.08);
+  filter:drop-shadow(0 30px 50px rgba(214,169,74,.2));
+  z-index:5;
+}
 
 /* Transition section */
 .home-transition{
