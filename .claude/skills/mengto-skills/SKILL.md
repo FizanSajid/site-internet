@@ -1,0 +1,25 @@
+---
+name: mengto-skills
+description: Meng To's web design skills, a selection about scroll animation, text reveals, parallax, GSAP and Lenis motion, landing pages and anti AI slop checks. Use when making a website feel premium and animated. Open the matching file under skills/.
+---
+
+# mengto-skills
+
+This is a bundle of 14 skills packaged as one upload. Source: https://github.com/MengTo/Skills (MIT, Meng To). Nothing was rewritten: each folder under `skills/` is the original skill.
+
+How to use: find the line below that matches the request, read that skill's `SKILL.md` and follow it.
+
+- `skills/animation-on-scroll/SKILL.md`: Create an on-scroll animation trigger using IntersectionObserver with Tailwind-friendly animation classes and keyframes. Use when asked for scroll-reveal, animate-on-scroll, or sequencing element animations when they enter the viewport.
+- `skills/animation-systems/SKILL.md`: Use when designing or implementing product-grade web motion like Stripe, Linear, Apple, and Vercel. Covers motion principles, easing/duration defaults, choreography patterns, scroll/hover interactions, performance, accessibility (reduced motion), and implementation guidance.
+- `skills/audit-ai-design-slop/SKILL.md`: Audit websites, apps, screenshots, mockups, and design code for harmful AI-design clichés, generic generated defaults, and established UI defects. Use when the user wants evidence-backed design feedback, an anti-slop review, or a removal-first cleanup plan without a speculative redesign.
+- `skills/build-awwwards-quality-sites/SKILL.md`: Art-direct and implement distinctive, motion-rich marketing, editorial, portfolio, and landing websites with original reference-inspired imagery, standout heroes, GSAP choreography, one smooth-scroll engine, optional Three.js shaders, honest icon and logo sourcing, photo avatars, accessibility, and 
+- `skills/cinematic-gsap-lenis-motion-system/SKILL.md`: Create premium cinematic web motion systems with GSAP, ScrollTrigger, and Lenis. Use for luxury editorial websites, creative studio portfolios, Awwwards-style interactions, smooth scroll reveals, staggered text, parallax, pinned sections, magnetic hover states, custom cursors, and mouse-reactive lay
+- `skills/cinematic-scroll-storytelling/SKILL.md`: Create cinematic scroll-driven landing pages with Lenis smooth scrolling, GSAP ScrollTrigger, scroll-linked progression, staggered text reveals, sticky card stacks, parallax backgrounds, scroll-scrubbed transitions, footer reveals, and immersive preloaders. Use when analyzing or building premium edi
+- `skills/editorial-service-booking/SKILL.md`: Create or redesign appointment-based service websites for salons, barbers, spas, wellness studios, clinics, and hospitality brands. Use for warm editorial layouts, serif-led identity, documentary portrait crops, calm treatment selectors, location-aware booking, and operational states that remain ele
+- `skills/gsap/SKILL.md`: Use when you need to add or debug professional web animations with GSAP (timelines, ScrollTrigger, stagger, transforms) in HTML/CSS/JS/React. Includes patterns for smooth motion, performance, and common pitfalls.
+- `skills/horizontal-scroll-scenes/SKILL.md`: Build scene-by-scene chapters that advance left to right on one fixed stage while the user scrolls vertically, with native scroll as the only input. One pure function turns scrollY into scene, dwell and move, so forward, reverse, scrollbar drags, fast skips and reload at depth all land on the right 
+- `skills/landing-page/SKILL.md`: Use when designing or rewriting a high-converting landing page (single-offer page) for SaaS/apps/services. Covers structure, layout patterns, conversion strategies, copywriting, SEO/AEO, and common pitfalls.
+- `skills/no-ai-design-slop/SKILL.md`: Prevent and remove generic AI-generated design defaults, incoherent visual choices, and established UI defects while creating, revising, or reviewing websites, apps, screenshots, mockups, and design code. Use as a passive quality gate during UI work or for an explicit anti-slop cleanup; preserve the
+- `skills/scroll-progress-timeline/SKILL.md`: Turn any ordered process into a data-driven vertical or horizontal scroll story with a base line, progress fill, active step states, responsive collapse, semantic fallback, and reduced-motion behavior. Use for onboarding, checkout, roadmaps, recipes, case studies, service processes, histories, or na
+- `skills/scroll-scrubbed-word-reveal/SKILL.md`: Reveal marked-up text word by word as scroll progress advances, while preserving semantic inline links, emphasis, responsive line wrapping, and reduced-motion readability. Use for headlines, quotes, manifestos, product statements, onboarding messages, or editorial passages where scrolling should pac
+- `skills/staggered-word-reveal/SKILL.md`: Create subtle editorial word-by-word text reveal animations where each word fades and rises into place once it enters the viewport. Use for premium portfolio headlines, hero copy, section intros, and short marketing text that needs a cinematic staggered reveal with IntersectionObserver or in-view de
