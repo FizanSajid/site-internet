@@ -11,25 +11,25 @@
 </head>
 <body>
 
-<nav class="nav" role="navigation" aria-label="Navigation principale">
+<nav class="nav nav--dark-bg" role="navigation" aria-label="Navigation principale">
   <a href="../index.html" class="nav-brand">Maison Éclipse</a>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links">
-    <li><a href="../collection.html" class="active">La Collection</a></li>
+    <li><a href="../collection.html" class="active">Collection</a></li>
     <li><a href="../la-maison.html">La Maison</a></li>
   </ul>
 </nav>
 
 <section class="product-hero">
   <div class="product-hero-inner">
-    <img class="product-hero-img fade-in" src="../images/cerise-astrale.png" alt="Cerise Astrale — Maison Éclipse" width="350" height="957">
+    <img class="product-hero-img reveal" src="../images/cerise-astrale.png" alt="Cerise Astrale" width="200" height="547">
     <div class="product-hero-info">
-      <h1 class="fade-in">Cerise Astrale</h1>
-      <p class="product-hero-tagline fade-in">Gourmand, cerise, vanille</p>
-      <p class="product-hero-meta fade-in">50 ml · Extrait de parfum · 30 €</p>
-      <div class="product-notes fade-in">
+      <h1 class="reveal">Cerise Astrale</h1>
+      <p class="product-hero-tagline reveal">Gourmand, cerise, vanille</p>
+      <p class="product-hero-meta reveal">50 ml · Extrait de parfum · 30 €</p>
+      <div class="product-notes reveal">
         <div class="product-note">
           <span class="product-note-label">Tête</span>
           <span class="product-note-value">Cerise, fruits rouges, coco</span>
@@ -49,33 +49,33 @@
 
 <section class="product-description">
   <div class="product-description-inner">
-    <h2 class="fade-in">L'étoile gourmande</h2>
-    <p class="fade-in">Cerise Astrale est un dessert porté comme un parfum. La cerise éclate dès la première note, enrobée de coco et de fruits rouges. Le cœur dévoile une chantilly sucrée, presque enfantine. Le fond tient la promesse : une vanille profonde, rehaussée de tonka et d'ambre, qui reste sur la peau comme un souvenir sucré.</p>
+    <h2 class="reveal">L'étoile gourmande</h2>
+    <p class="reveal">Cerise Astrale commence par un éclat de cerise franche, presque confite, adoucie par la noix de coco. Le cœur tourne au dessert : chantilly et sucre roux, sans jamais devenir lourd. Le fond vanillé et ambré prolonge ce plaisir pendant des heures, comme un souvenir de douceur qui refuse de s'éteindre.</p>
   </div>
 </section>
 
 <section class="product-cta">
-  <a href="../collection.html" class="fade-in">Voir la collection</a>
+  <a href="../collection.html" class="reveal">Voir la collection</a>
 </section>
 
 <footer class="footer">
+  <div class="footer-line"></div>
+  <p class="footer-brand">Maison Éclipse</p>
   <div class="footer-links">
-    <a href="../collection.html">La Collection</a>
+    <a href="../collection.html">Collection</a>
     <a href="../la-maison.html">La Maison</a>
   </div>
   <p class="footer-copy">&copy; Maison Éclipse</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger);
 const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav');
 toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
 document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
 if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-  document.querySelectorAll('.fade-in').forEach(el=>{gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}})});
-}else{document.querySelectorAll('.fade-in').forEach(el=>{el.style.opacity=1;el.style.transform='none'})}
+  const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 </script>
 </body>
 </html>
