@@ -4,520 +4,315 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maison Éclipse — Extrait de Parfum</title>
-<meta name="claude:search" content="Site vitrine pour Maison Éclipse, marque d'extraits de parfum concentrés à 30%. Quatre parfums présentés avec un effet d'éclipse solaire au scroll. Design noir et or avec flacons réalistes en SVG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{
-  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  overflow-x:hidden;line-height:1.6;
-  background:#0B0A09;color:#F6DFA0;
-}
-:root{
-  --gold-light:#F6DFA0;--gold-mid:#D9A94A;--gold-dark:#A87423;
-  --noir:#0B0A09;--creme:#FAF7F0;
-  --santal:#C4993D;--rouge:#E8C4C0;--cerise:#D4874B;--peche:#D49B5A;
-}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-
-.nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:center;
-  padding:1.2rem 2rem;
-  transition:background .6s,backdrop-filter .6s;
-}
-.nav.scrolled{background:rgba(11,10,9,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.nav-brand{
-  font-size:1.1rem;font-weight:500;letter-spacing:.18em;
-  color:var(--gold-mid);text-transform:uppercase;
-  opacity:0;transition:opacity .6s;
-}
-.nav.scrolled .nav-brand{opacity:1}
-
-.hero{
-  position:relative;height:100vh;min-height:600px;
+/* ─── HOME-SPECIFIC ─── */
+.home-hero{
+  position:relative;height:100vh;min-height:700px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:var(--creme);overflow:hidden;
 }
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,#F6DFA033,transparent);pointer-events:none}
-.hero-emblem{width:min(280px,55vw);height:auto;opacity:.92}
-.hero-emblem svg{width:100%;height:auto}
-.hero-title{margin-top:2rem;font-size:clamp(1rem,2.5vw,1.3rem);font-weight:400;letter-spacing:.35em;color:var(--gold-dark);text-transform:uppercase}
-.hero-subtitle{margin-top:.6rem;font-size:clamp(.75rem,1.8vw,.9rem);font-weight:300;letter-spacing:.2em;color:var(--gold-mid);opacity:.7}
-.hero-scroll{position:absolute;bottom:2.5rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.home-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 35%,#F6DFA022,transparent);pointer-events:none}
+.home-hero-title{
+  font-size:clamp(1rem,2.5vw,1.3rem);font-weight:400;letter-spacing:.35em;
+  color:var(--gold-dark);text-transform:uppercase;margin-bottom:.5rem;
+  position:relative;z-index:2;
+}
+.home-hero-subtitle{
+  font-size:clamp(.75rem,1.8vw,.9rem);font-weight:300;letter-spacing:.2em;
+  color:var(--gold-mid);opacity:.7;position:relative;z-index:2;
+}
+.home-hero-scroll{position:absolute;bottom:2.5rem;display:flex;flex-direction:column;align-items:center;z-index:2}
 .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold-mid),transparent);animation:scrollPulse 2s ease-in-out infinite}
 @keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:.8;transform:scaleY(1.3)}}
 
-.transition-down{
-  height:80vh;
-  background:linear-gradient(to bottom,var(--creme) 0%,#E8DCC4 15%,#C4A870 30%,#8B6D3A 45%,#4A3A1E 60%,#2A2015 75%,var(--noir) 100%);
+/* Bottles hero composition */
+.bottles-hero{
+  position:relative;z-index:1;
+  display:flex;align-items:flex-end;justify-content:center;gap:clamp(-10px,1vw,10px);
+  margin-bottom:2rem;
+}
+.bottles-hero img{
+  width:clamp(80px,12vw,140px);height:auto;
+  filter:drop-shadow(0 15px 30px rgba(0,0,0,.15));
+  transition:transform .4s;
+}
+.bottles-hero img:nth-child(1){transform:rotate(-4deg) translateY(-10px)}
+.bottles-hero img:nth-child(2){transform:rotate(-1deg) translateY(0)}
+.bottles-hero img:nth-child(3){transform:rotate(1deg) translateY(-5px)}
+.bottles-hero img:nth-child(4){transform:rotate(4deg) translateY(-12px)}
+
+/* Transition section */
+.home-transition{
+  height:100vh;
+  background:linear-gradient(to bottom,var(--creme) 0%,#E8DCC4 12%,#C4A870 28%,#8B6D3A 42%,#4A3A1E 58%,#2A2015 75%,var(--noir) 100%);
   position:relative;
 }
-.transition-down-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.transition-emblem{width:min(180px,35vw);height:auto;opacity:0}
-.transition-emblem svg{width:100%;height:auto}
-
-.story{
-  min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;background:var(--noir);color:var(--gold-light);padding:6rem 1.5rem;
+.home-transition-inner{
+  position:sticky;top:0;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
 }
-.story-eclipse{width:min(160px,30vw);height:auto;margin-bottom:3rem;opacity:0}
-.story-eclipse svg{width:100%;height:auto}
-.story h2{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:300;line-height:1.3;max-width:600px;opacity:0}
-.story p{margin-top:1.5rem;font-size:clamp(.95rem,2vw,1.15rem);font-weight:300;line-height:1.8;max-width:500px;color:var(--gold-mid);opacity:0}
+.home-transition-emblem{width:min(160px,30vw);opacity:0}
+.home-transition-emblem svg{width:100%;height:auto}
 
-.corona{
-  position:relative;height:70vh;min-height:450px;
+/* Story */
+.home-story{
+  min-height:80vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:var(--noir);padding:6rem 1.5rem;
+}
+.home-story h2{
+  font-size:clamp(1.6rem,4vw,2.8rem);font-weight:300;line-height:1.3;
+  max-width:600px;color:var(--gold-light);
+}
+.home-story p{
+  margin-top:1.5rem;font-size:clamp(.95rem,2vw,1.15rem);font-weight:300;
+  line-height:1.8;max-width:500px;color:var(--gold-mid);
+}
+
+/* Corona */
+.home-corona{
+  position:relative;height:60vh;min-height:400px;
   display:flex;align-items:center;justify-content:center;
   background:var(--noir);overflow:hidden;
 }
 .corona-ring{
-  width:min(320px,65vw);height:min(320px,65vw);border-radius:50%;
-  box-shadow:0 0 80px 30px rgba(214,169,74,.12),0 0 160px 60px rgba(214,169,74,.06),0 0 240px 100px rgba(214,169,74,.03);
-  border:1px solid rgba(214,169,74,.15);position:relative;opacity:0;
+  width:min(300px,60vw);height:min(300px,60vw);border-radius:50%;
+  box-shadow:0 0 80px 30px rgba(214,169,74,.1),0 0 160px 60px rgba(214,169,74,.05);
+  border:1px solid rgba(214,169,74,.12);position:relative;
 }
 .corona-ring::after{
   content:'';position:absolute;inset:-2px;border-radius:50%;
-  background:conic-gradient(from 0deg,transparent,rgba(246,223,160,.1),transparent,rgba(246,223,160,.06),transparent,rgba(246,223,160,.12),transparent,rgba(246,223,160,.05),transparent);
+  background:conic-gradient(from 0deg,transparent,rgba(246,223,160,.08),transparent,rgba(246,223,160,.05),transparent);
   animation:coronaSpin 40s linear infinite;
 }
 @keyframes coronaSpin{to{transform:rotate(360deg)}}
-.corona-text{position:absolute;font-size:clamp(.7rem,1.5vw,.85rem);letter-spacing:.4em;font-weight:400;color:var(--gold-mid);opacity:0;text-transform:uppercase}
+.corona-title{
+  position:absolute;font-size:clamp(.7rem,1.5vw,.85rem);letter-spacing:.4em;
+  font-weight:400;color:var(--gold-mid);text-transform:uppercase;
+}
 
-.perfumes{background:var(--noir);padding:4rem 1.5rem 8rem}
-.perfumes-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:5rem}
-@media(min-width:700px){.perfumes-grid{grid-template-columns:1fr 1fr;gap:4rem 3rem}}
+/* Collection preview */
+.home-collection{padding:4rem 1.5rem 8rem;background:var(--noir)}
+.home-collection-title{
+  text-align:center;margin-bottom:4rem;
+  font-size:clamp(1.2rem,3vw,1.6rem);font-weight:300;letter-spacing:.15em;
+  color:var(--gold-light);
+}
 
-.perfume{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;cursor:pointer}
-.perfume-bottle{width:160px;height:300px;position:relative;margin-bottom:2rem;transition:transform .4s ease}
-.perfume:hover .perfume-bottle{transform:translateY(-6px)}
-.perfume-bottle svg{width:100%;height:100%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5)) drop-shadow(0 8px 16px rgba(0,0,0,.3))}
-.perfume-glow{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:100px;height:50px;border-radius:50%;filter:blur(20px);opacity:.25}
-.perfume h3{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:400;letter-spacing:.12em;color:var(--gold-light)}
-.perfume-tagline{margin-top:.4rem;font-size:clamp(.85rem,1.8vw,1rem);font-weight:300;font-style:italic;color:var(--gold-mid);opacity:.7}
-.perfume-meta{margin-top:1.2rem;font-size:.8rem;font-weight:400;letter-spacing:.08em;color:var(--gold-dark);opacity:.6}
-.perfume-details{max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease;opacity:0}
-.perfume-details.open{max-height:200px;opacity:1}
-.perfume-notes{margin-top:1.2rem;display:flex;flex-direction:column;gap:.5rem}
-.perfume-note-row{display:flex;align-items:baseline;gap:.5rem;justify-content:center;flex-wrap:wrap}
-.perfume-note-label{font-size:.7rem;letter-spacing:.12em;font-weight:500;color:var(--gold-dark);min-width:3.5rem;text-align:right}
-.perfume-note-value{font-size:.88rem;font-weight:300;color:var(--gold-light);opacity:.8}
-.perfume-hint{margin-top:.8rem;font-size:.7rem;letter-spacing:.1em;font-weight:300;color:var(--gold-dark);opacity:.4;transition:opacity .3s}
-.perfume:hover .perfume-hint{opacity:.7}
-.perfume-details.open ~ .perfume-hint{opacity:0}
-
-.closing{
-  min-height:70vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;
-  background:linear-gradient(to bottom,var(--noir) 0%,#1a1610 40%,#2a2218 100%);
+/* Closing */
+.home-closing{
+  min-height:50vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(to bottom,var(--noir) 0%,var(--noir-soft) 100%);
   padding:6rem 1.5rem;
 }
-.closing-logo{width:min(220px,50vw);height:auto;margin-bottom:2rem;opacity:0}
-.closing-logo svg{width:100%;height:auto}
-.closing h2{font-size:clamp(1.2rem,3vw,1.8rem);font-weight:300;letter-spacing:.15em;color:var(--gold-light);opacity:0}
-.closing p{margin-top:1rem;font-size:clamp(.85rem,2vw,1rem);font-weight:300;color:var(--gold-mid);opacity:0}
-.closing-concentration{margin-top:2.5rem;padding:1rem 2rem;border:1px solid rgba(214,169,74,.15);font-size:.8rem;letter-spacing:.2em;font-weight:400;color:var(--gold-mid);opacity:0}
-
-.footer{padding:3rem 1.5rem;text-align:center;background:#1a1610;border-top:1px solid rgba(214,169,74,.06)}
-.footer p{font-size:.75rem;letter-spacing:.1em;font-weight:300;color:var(--gold-dark);opacity:.4}
-
-@media(prefers-reduced-motion:reduce){
-  .scroll-line{animation:none;opacity:.5}
-  .corona-ring::after{animation:none}
-  *{transition-duration:0s!important;animation-duration:0s!important}
+.home-closing h2{
+  font-size:clamp(1.2rem,3vw,1.8rem);font-weight:300;letter-spacing:.15em;
+  color:var(--gold-light);
 }
-@media(max-width:500px){
-  .perfume-bottle{width:140px;height:260px}
-  .transition-down{height:60vh}
+.home-closing p{
+  margin-top:1rem;font-size:clamp(.85rem,2vw,1rem);font-weight:300;
+  color:var(--gold-mid);
 }
+.home-closing-link{
+  margin-top:2.5rem;display:inline-block;padding:1rem 3rem;
+  border:1px solid rgba(214,169,74,.2);
+  font-size:.8rem;letter-spacing:.2em;font-weight:400;
+  color:var(--gold-mid);text-transform:uppercase;transition:all .3s;
+}
+.home-closing-link:hover{border-color:var(--gold-mid);background:rgba(214,169,74,.05)}
+
+/* Nav override for home hero */
+.nav--home{background:transparent;border-bottom:none}
+.nav--home.nav--scrolled{background:rgba(11,10,9,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(214,169,74,.06)}
+.nav--home .nav-brand{color:var(--gold-dark)}
+.nav--home .nav-links a{color:var(--gold-dark)}
+.nav--home.nav--scrolled .nav-brand{color:var(--gold-mid)}
+.nav--home.nav--scrolled .nav-links a{color:var(--gold-mid)}
 </style>
 </head>
 <body>
 
-<nav class="nav" role="navigation" aria-label="Navigation principale">
-  <span class="nav-brand">Maison Éclipse</span>
+<nav class="nav nav--home" role="navigation" aria-label="Navigation principale">
+  <a href="index.html" class="nav-brand">Maison Éclipse</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="collection.html">La Collection</a></li>
+    <li><a href="la-maison.html">La Maison</a></li>
+  </ul>
 </nav>
 
-<section class="hero" aria-label="Accueil">
-  <div class="hero-bg"></div>
-  <div class="hero-emblem" aria-hidden="true">
-    <svg viewBox="0 0 700 700" role="img">
-      <defs>
-        <linearGradient id="hero-soleil" gradientUnits="userSpaceOnUse" x1="-190" y1="-250" x2="190" y2="250">
-          <stop offset="0" stop-color="#C4993D"/><stop offset=".45" stop-color="#A87423"/><stop offset="1" stop-color="#7A5518"/>
-        </linearGradient>
-      </defs>
-      <g transform="translate(350 350)" fill="url(#hero-soleil)">
-        <mask id="hero-ma"><circle r="108" fill="#fff"/><circle class="hero-lune" cx="200" cy="17" r="97" fill="#000"/></mask>
-        <path fill-rule="evenodd" d="M0-336L0-131-44-131ZM0-336L0-131 44-131ZM3.58-288.37L37.35-131 3.58-131Z"/>
-        <path fill-rule="evenodd" d="M336 0L131 0 131-44ZM336 0L131 0 131 44ZM288.37 3.57L131 37.35 131 3.57Z"/>
-        <path fill-rule="evenodd" d="M0 336L0 131 44 131ZM0 336L0 131-44 131ZM-3.57 288.37L-37.35 131-3.57 131Z"/>
-        <path fill-rule="evenodd" d="M-336 0L-131 0-131 44ZM-336 0L-131 0-131-44ZM-288.37-3.57L-131-37.35-131-3.57Z"/>
-        <path fill-rule="evenodd" d="M199.4-199.4L92.63-92.63 64.35-120.92ZM199.4-199.4L92.63-92.63 120.92-64.35Z"/>
-        <path fill-rule="evenodd" d="M199.4 199.4L92.63 92.63 120.92 64.35ZM199.4 199.4L92.63 92.63 64.35 120.92Z"/>
-        <path fill-rule="evenodd" d="M-199.4 199.4L-92.63 92.63-64.35 120.92ZM-199.4 199.4L-92.63 92.63-120.92 64.35Z"/>
-        <path fill-rule="evenodd" d="M-199.4-199.4L-92.63-92.63-120.92-64.35ZM-199.4-199.4L-92.63-92.63-64.35-120.92Z"/>
-        <path fill-rule="evenodd" d="M87.04-195.5L53.28-119.67 37.75-126.59ZM87.04-195.5L53.28-119.67 68.81-112.76Z"/>
-        <path fill-rule="evenodd" d="M195.5-87.04L119.67-53.28 112.76-68.81ZM195.5-87.04L119.67-53.28 126.59-37.75Z"/>
-        <path fill-rule="evenodd" d="M195.5 87.04L119.67 53.28 126.59 37.75ZM195.5 87.04L119.67 53.28 112.76 68.81Z"/>
-        <path fill-rule="evenodd" d="M87.04 195.5L53.28 119.67 68.81 112.76ZM87.04 195.5L53.28 119.67 37.75 126.59Z"/>
-        <path fill-rule="evenodd" d="M-87.04 195.5L-53.28 119.67-37.75 126.59ZM-87.04 195.5L-53.28 119.67-68.81 112.76Z"/>
-        <path fill-rule="evenodd" d="M-195.5 87.04L-119.67 53.28-112.76 68.81ZM-195.5 87.04L-119.67 53.28-126.59 37.75Z"/>
-        <path fill-rule="evenodd" d="M-195.5-87.04L-119.67-53.28-126.59-37.75ZM-195.5-87.04L-119.67-53.28-112.76-68.81Z"/>
-        <path fill-rule="evenodd" d="M-87.04-195.5L-53.28-119.67-68.81-112.76ZM-87.04-195.5L-53.28-119.67-37.75-126.59Z"/>
-        <path fill-rule="evenodd" d="M0-136A136 136 0 1 1 0 136 136 136 0 1 1 0-136ZM0-126A126 126 0 1 0 0 126 126 126 0 1 0 0-126Z"/>
-        <circle r="108" mask="url(#hero-ma)"/>
-      </g>
-    </svg>
+<section class="home-hero">
+  <div class="home-hero-bg"></div>
+  <div class="bottles-hero">
+    <img src="images/santal-lunaire.png" alt="Santal Lunaire" width="140" height="383">
+    <img src="images/rouge-minuit.png" alt="Rouge Minuit" width="140" height="383">
+    <img src="images/cerise-astrale.png" alt="Cerise Astrale" width="140" height="383">
+    <img src="images/peche-soleil.png" alt="Pêche Soleil" width="140" height="383">
   </div>
-  <h1 class="hero-title">Maison Éclipse</h1>
-  <p class="hero-subtitle">Extrait de parfum</p>
-  <div class="hero-scroll" aria-hidden="true"><div class="scroll-line"></div></div>
+  <h1 class="home-hero-title">Maison Éclipse</h1>
+  <p class="home-hero-subtitle">Extrait de parfum</p>
+  <div class="home-hero-scroll" aria-hidden="true"><div class="scroll-line"></div></div>
 </section>
 
-<div class="transition-down" aria-hidden="true">
-  <div class="transition-down-inner">
-    <div class="transition-emblem">
+<div class="home-transition" aria-hidden="true">
+  <div class="home-transition-inner">
+    <div class="home-transition-emblem">
       <svg viewBox="0 0 700 700">
         <defs>
-          <linearGradient id="trans-soleil" gradientUnits="userSpaceOnUse" x1="-190" y1="-250" x2="190" y2="250">
+          <linearGradient id="trans-g" gradientUnits="userSpaceOnUse" x1="-190" y1="-250" x2="190" y2="250">
             <stop offset="0" stop-color="#F6DFA0"/><stop offset=".45" stop-color="#D9A94A"/><stop offset="1" stop-color="#A87423"/>
           </linearGradient>
         </defs>
-        <g transform="translate(350 350)" fill="url(#trans-soleil)">
-          <mask id="trans-ma"><circle r="108" fill="#fff"/><circle class="trans-lune" cx="40" cy="17" r="97" fill="#000"/></mask>
+        <g transform="translate(350 350)" fill="url(#trans-g)">
+          <mask id="trans-m"><circle r="108" fill="#fff"/><circle class="trans-lune" cx="40" cy="17" r="97" fill="#000"/></mask>
           <path fill-rule="evenodd" d="M0-136A136 136 0 1 1 0 136 136 136 0 1 1 0-136ZM0-126A126 126 0 1 0 0 126 126 126 0 1 0 0-126Z"/>
-          <circle r="108" mask="url(#trans-ma)"/>
+          <circle r="108" mask="url(#trans-m)"/>
         </g>
       </svg>
     </div>
   </div>
 </div>
 
-<section class="story">
-  <div class="story-eclipse" aria-hidden="true">
-    <svg viewBox="0 0 700 700">
-      <defs>
-        <linearGradient id="story-soleil" gradientUnits="userSpaceOnUse" x1="-190" y1="-250" x2="190" y2="250">
-          <stop offset="0" stop-color="#F6DFA0"/><stop offset=".45" stop-color="#D9A94A"/><stop offset="1" stop-color="#A87423"/>
-        </linearGradient>
-      </defs>
-      <g transform="translate(350 350)" fill="url(#story-soleil)">
-        <mask id="story-ma"><circle r="108" fill="#fff"/><circle cx="-25" cy="17" r="97" fill="#000"/></mask>
-        <path fill-rule="evenodd" d="M0-136A136 136 0 1 1 0 136 136 136 0 1 1 0-136ZM0-126A126 126 0 1 0 0 126 126 126 0 1 0 0-126Z"/>
-        <circle r="108" mask="url(#story-ma)"/>
-      </g>
-    </svg>
-  </div>
-  <h2>Il faut deux astres<br>pour faire une éclipse</h2>
-  <p>Maison Éclipse naît de la rencontre de deux passions. Nos extraits de parfum, concentrés à 30&nbsp;%, capturent ce moment où la lumière se transforme — quand l'ordinaire devient extraordinaire.</p>
+<section class="home-story">
+  <h2 class="fade-in">Il faut deux astres<br>pour faire une éclipse</h2>
+  <p class="fade-in">Maison Éclipse naît de la rencontre de deux passions. Nos extraits de parfum, concentrés à 30&nbsp;%, capturent ce moment où la lumière se transforme — quand l'ordinaire devient extraordinaire.</p>
 </section>
 
-<section class="corona" aria-hidden="true">
+<section class="home-corona" aria-hidden="true">
   <div class="corona-ring"></div>
-  <span class="corona-text">La collection</span>
+  <span class="corona-title">La collection</span>
 </section>
 
-<section class="perfumes" aria-label="La collection">
-  <div class="perfumes-grid">
-
-    <article class="perfume" data-color="var(--santal)">
-      <div class="perfume-bottle">
-        <svg viewBox="0 0 180 320" fill="none">
-          <defs>
-            <linearGradient id="glass-santal" x1="30" y1="80" x2="150" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-            <linearGradient id="liq-santal" x1="90" y1="145" x2="90" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#DCBA5C" stop-opacity=".55"/><stop offset=".3" stop-color="#C4993D" stop-opacity=".7"/><stop offset="1" stop-color="#9A7020" stop-opacity=".85"/></linearGradient>
-            <linearGradient id="cap-santal" x1="62" y1="10" x2="118" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#333"/><stop offset=".3" stop-color="#1a1a1a"/><stop offset=".7" stop-color="#111"/><stop offset="1" stop-color="#222"/></linearGradient>
-            <linearGradient id="refl-santal" x1="38" y1="85" x2="38" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-          </defs>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="url(#glass-santal)" stroke="rgba(255,255,255,.12)" stroke-width=".5"/>
-          <path d="M34 155 Q90 148 146 155 L146 294 Q146 298 142 298 L38 298 Q34 298 34 294 Z" fill="url(#liq-santal)"/>
-          <rect x="36" y="84" width="3" height="212" rx="1.5" fill="url(#refl-santal)"/>
-          <rect x="143" y="84" width="1.5" height="212" rx=".75" fill="rgba(255,255,255,.05)"/>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-          <rect x="28" y="288" width="124" height="16" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="30" y="288" width="120" height="2" fill="rgba(255,255,255,.06)"/>
-          <path d="M30 80 Q30 74 36 72 L70 66 L70 80 Z" fill="rgba(255,255,255,.03)"/>
-          <path d="M150 80 Q150 74 144 72 L110 66 L110 80 Z" fill="rgba(255,255,255,.03)"/>
-          <rect x="70" y="62" width="40" height="22" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
-          <rect x="62" y="55" width="56" height="10" rx="3" fill="#1a1a1a" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="62" y="10" width="56" height="47" rx="4" fill="url(#cap-santal)"/>
-          <rect x="64" y="12" width="52" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
-          <line x1="70" y1="15" x2="70" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="78" y1="15" x2="78" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="86" y1="15" x2="86" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="94" y1="15" x2="94" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="102" y1="15" x2="102" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="110" y1="15" x2="110" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/>
-          <line x1="64" y1="22" x2="116" y2="22" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="30" x2="116" y2="30" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="38" x2="116" y2="38" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="46" x2="116" y2="46" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
-          <line x1="63" y1="12" x2="63" y2="55" stroke="rgba(255,255,255,.06)" stroke-width=".5"/>
-          <rect x="50" y="195" width="80" height="52" rx="1" fill="rgba(11,10,9,.7)" stroke="rgba(214,169,74,.2)" stroke-width=".5"/>
-          <text x="90" y="216" text-anchor="middle" fill="#D9A94A" font-family="'Cormorant Garamond',serif" font-size="7" font-weight="500" letter-spacing="1.5">MAISON ÉCLIPSE</text>
-          <text x="90" y="232" text-anchor="middle" fill="#F6DFA0" font-family="'Cormorant Garamond',serif" font-size="6.5" font-weight="300" letter-spacing=".8">Santal Lunaire</text>
-          <line x1="90" y1="80" x2="90" y2="285" stroke="rgba(255,255,255,.025)" stroke-width="1"/>
-        </svg>
-        <div class="perfume-glow" style="background:var(--santal)"></div>
-      </div>
+<section class="home-collection">
+  <div class="collection-grid">
+    <a href="produits/santal-lunaire.html" class="product-card fade-in">
+      <img class="product-card-img" src="images/santal-lunaire.png" alt="Santal Lunaire" width="200" height="547" loading="lazy">
       <h3>Santal Lunaire</h3>
-      <p class="perfume-tagline">Boisé, poudré, crémeux</p>
-      <p class="perfume-meta">50 ml · Extrait de parfum · 30 €</p>
-      <div class="perfume-details"><div class="perfume-notes">
-        <div class="perfume-note-row"><span class="perfume-note-label">Tête</span><span class="perfume-note-value">lys, amyris, notes poudrées</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Cœur</span><span class="perfume-note-value">santal de Mysore, ambrette</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Fond</span><span class="perfume-note-value">vanille, benjoin, ciste</span></div>
-      </div></div>
-      <p class="perfume-hint">Toucher pour les notes</p>
-    </article>
-
-    <article class="perfume" data-color="var(--rouge)">
-      <div class="perfume-bottle">
-        <svg viewBox="0 0 180 320" fill="none">
-          <defs>
-            <linearGradient id="glass-rouge" x1="30" y1="80" x2="150" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-            <linearGradient id="liq-rouge" x1="90" y1="145" x2="90" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F5E6E0" stop-opacity=".4"/><stop offset=".3" stop-color="#E8C4C0" stop-opacity=".55"/><stop offset="1" stop-color="#D4ADA6" stop-opacity=".7"/></linearGradient>
-            <linearGradient id="cap-rouge" x1="62" y1="10" x2="118" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#333"/><stop offset=".3" stop-color="#1a1a1a"/><stop offset=".7" stop-color="#111"/><stop offset="1" stop-color="#222"/></linearGradient>
-            <linearGradient id="refl-rouge" x1="38" y1="85" x2="38" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-          </defs>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="url(#glass-rouge)" stroke="rgba(255,255,255,.12)" stroke-width=".5"/>
-          <path d="M34 160 Q90 153 146 160 L146 294 Q146 298 142 298 L38 298 Q34 298 34 294 Z" fill="url(#liq-rouge)"/>
-          <rect x="36" y="84" width="3" height="212" rx="1.5" fill="url(#refl-rouge)"/>
-          <rect x="143" y="84" width="1.5" height="212" rx=".75" fill="rgba(255,255,255,.05)"/>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-          <rect x="28" y="288" width="124" height="16" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="30" y="288" width="120" height="2" fill="rgba(255,255,255,.06)"/>
-          <path d="M30 80 Q30 74 36 72 L70 66 L70 80 Z" fill="rgba(255,255,255,.03)"/>
-          <path d="M150 80 Q150 74 144 72 L110 66 L110 80 Z" fill="rgba(255,255,255,.03)"/>
-          <rect x="70" y="62" width="40" height="22" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
-          <rect x="62" y="55" width="56" height="10" rx="3" fill="#1a1a1a" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="62" y="10" width="56" height="47" rx="4" fill="url(#cap-rouge)"/>
-          <rect x="64" y="12" width="52" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
-          <line x1="70" y1="15" x2="70" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="78" y1="15" x2="78" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="86" y1="15" x2="86" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="94" y1="15" x2="94" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="102" y1="15" x2="102" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="110" y1="15" x2="110" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/>
-          <line x1="64" y1="22" x2="116" y2="22" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="30" x2="116" y2="30" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="38" x2="116" y2="38" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="46" x2="116" y2="46" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
-          <line x1="63" y1="12" x2="63" y2="55" stroke="rgba(255,255,255,.06)" stroke-width=".5"/>
-          <rect x="50" y="195" width="80" height="52" rx="1" fill="rgba(11,10,9,.7)" stroke="rgba(214,169,74,.2)" stroke-width=".5"/>
-          <text x="90" y="216" text-anchor="middle" fill="#D9A94A" font-family="'Cormorant Garamond',serif" font-size="7" font-weight="500" letter-spacing="1.5">MAISON ÉCLIPSE</text>
-          <text x="90" y="232" text-anchor="middle" fill="#F6DFA0" font-family="'Cormorant Garamond',serif" font-size="6.5" font-weight="300" letter-spacing=".8">Rouge Minuit</text>
-          <line x1="90" y1="80" x2="90" y2="285" stroke="rgba(255,255,255,.025)" stroke-width="1"/>
-        </svg>
-        <div class="perfume-glow" style="background:var(--rouge)"></div>
-      </div>
+      <p class="product-card-tagline">Boisé, poudré, crémeux</p>
+      <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
+    <a href="produits/rouge-minuit.html" class="product-card fade-in">
+      <img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="200" height="547" loading="lazy">
       <h3>Rouge Minuit</h3>
-      <p class="perfume-tagline">Fruité, rosé, épicé</p>
-      <p class="perfume-meta">50 ml · Extrait de parfum · 30 €</p>
-      <div class="perfume-details"><div class="perfume-notes">
-        <div class="perfume-note-row"><span class="perfume-note-label">Tête</span><span class="perfume-note-value">fruits rouges, cerise, baie rose</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Cœur</span><span class="perfume-note-value">roses turque et bulgare</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Fond</span><span class="perfume-note-value">musc, bois ambré</span></div>
-      </div></div>
-      <p class="perfume-hint">Toucher pour les notes</p>
-    </article>
-
-    <article class="perfume" data-color="var(--cerise)">
-      <div class="perfume-bottle">
-        <svg viewBox="0 0 180 320" fill="none">
-          <defs>
-            <linearGradient id="glass-cerise" x1="30" y1="80" x2="150" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-            <linearGradient id="liq-cerise" x1="90" y1="145" x2="90" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E8A860" stop-opacity=".6"/><stop offset=".3" stop-color="#D4874B" stop-opacity=".75"/><stop offset="1" stop-color="#B06E28" stop-opacity=".9"/></linearGradient>
-            <linearGradient id="cap-cerise" x1="62" y1="10" x2="118" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#333"/><stop offset=".3" stop-color="#1a1a1a"/><stop offset=".7" stop-color="#111"/><stop offset="1" stop-color="#222"/></linearGradient>
-            <linearGradient id="refl-cerise" x1="38" y1="85" x2="38" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-          </defs>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="url(#glass-cerise)" stroke="rgba(255,255,255,.12)" stroke-width=".5"/>
-          <path d="M34 150 Q90 143 146 150 L146 294 Q146 298 142 298 L38 298 Q34 298 34 294 Z" fill="url(#liq-cerise)"/>
-          <rect x="36" y="84" width="3" height="212" rx="1.5" fill="url(#refl-cerise)"/>
-          <rect x="143" y="84" width="1.5" height="212" rx=".75" fill="rgba(255,255,255,.05)"/>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-          <rect x="28" y="288" width="124" height="16" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="30" y="288" width="120" height="2" fill="rgba(255,255,255,.06)"/>
-          <path d="M30 80 Q30 74 36 72 L70 66 L70 80 Z" fill="rgba(255,255,255,.03)"/>
-          <path d="M150 80 Q150 74 144 72 L110 66 L110 80 Z" fill="rgba(255,255,255,.03)"/>
-          <rect x="70" y="62" width="40" height="22" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
-          <rect x="62" y="55" width="56" height="10" rx="3" fill="#1a1a1a" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="62" y="10" width="56" height="47" rx="4" fill="url(#cap-cerise)"/>
-          <rect x="64" y="12" width="52" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
-          <line x1="70" y1="15" x2="70" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="78" y1="15" x2="78" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="86" y1="15" x2="86" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="94" y1="15" x2="94" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="102" y1="15" x2="102" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="110" y1="15" x2="110" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/>
-          <line x1="64" y1="22" x2="116" y2="22" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="30" x2="116" y2="30" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="38" x2="116" y2="38" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="46" x2="116" y2="46" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
-          <line x1="63" y1="12" x2="63" y2="55" stroke="rgba(255,255,255,.06)" stroke-width=".5"/>
-          <rect x="50" y="195" width="80" height="52" rx="1" fill="rgba(11,10,9,.7)" stroke="rgba(214,169,74,.2)" stroke-width=".5"/>
-          <text x="90" y="216" text-anchor="middle" fill="#D9A94A" font-family="'Cormorant Garamond',serif" font-size="7" font-weight="500" letter-spacing="1.5">MAISON ÉCLIPSE</text>
-          <text x="90" y="232" text-anchor="middle" fill="#F6DFA0" font-family="'Cormorant Garamond',serif" font-size="6.5" font-weight="300" letter-spacing=".8">Cerise Astrale</text>
-          <line x1="90" y1="80" x2="90" y2="285" stroke="rgba(255,255,255,.025)" stroke-width="1"/>
-        </svg>
-        <div class="perfume-glow" style="background:var(--cerise)"></div>
-      </div>
+      <p class="product-card-tagline">Fruité, rosé, épicé</p>
+      <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
+    <a href="produits/cerise-astrale.html" class="product-card fade-in">
+      <img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="200" height="547" loading="lazy">
       <h3>Cerise Astrale</h3>
-      <p class="perfume-tagline">Gourmand, cerise, vanille</p>
-      <p class="perfume-meta">50 ml · Extrait de parfum · 30 €</p>
-      <div class="perfume-details"><div class="perfume-notes">
-        <div class="perfume-note-row"><span class="perfume-note-label">Tête</span><span class="perfume-note-value">cerise, fruits rouges, coco</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Cœur</span><span class="perfume-note-value">chantilly, sucre roux</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Fond</span><span class="perfume-note-value">vanille, musc, tonka, ambre</span></div>
-      </div></div>
-      <p class="perfume-hint">Toucher pour les notes</p>
-    </article>
-
-    <article class="perfume" data-color="var(--peche)">
-      <div class="perfume-bottle">
-        <svg viewBox="0 0 180 320" fill="none">
-          <defs>
-            <linearGradient id="glass-peche" x1="30" y1="80" x2="150" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-            <linearGradient id="liq-peche" x1="90" y1="145" x2="90" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E0AD68" stop-opacity=".55"/><stop offset=".3" stop-color="#D49B5A" stop-opacity=".7"/><stop offset="1" stop-color="#B87A30" stop-opacity=".85"/></linearGradient>
-            <linearGradient id="cap-peche" x1="62" y1="10" x2="118" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#333"/><stop offset=".3" stop-color="#1a1a1a"/><stop offset=".7" stop-color="#111"/><stop offset="1" stop-color="#222"/></linearGradient>
-            <linearGradient id="refl-peche" x1="38" y1="85" x2="38" y2="295" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
-          </defs>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="url(#glass-peche)" stroke="rgba(255,255,255,.12)" stroke-width=".5"/>
-          <path d="M34 152 Q90 145 146 152 L146 294 Q146 298 142 298 L38 298 Q34 298 34 294 Z" fill="url(#liq-peche)"/>
-          <rect x="36" y="84" width="3" height="212" rx="1.5" fill="url(#refl-peche)"/>
-          <rect x="143" y="84" width="1.5" height="212" rx=".75" fill="rgba(255,255,255,.05)"/>
-          <rect x="30" y="80" width="120" height="220" rx="6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-          <rect x="28" y="288" width="124" height="16" rx="4" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="30" y="288" width="120" height="2" fill="rgba(255,255,255,.06)"/>
-          <path d="M30 80 Q30 74 36 72 L70 66 L70 80 Z" fill="rgba(255,255,255,.03)"/>
-          <path d="M150 80 Q150 74 144 72 L110 66 L110 80 Z" fill="rgba(255,255,255,.03)"/>
-          <rect x="70" y="62" width="40" height="22" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
-          <rect x="62" y="55" width="56" height="10" rx="3" fill="#1a1a1a" stroke="rgba(255,255,255,.08)" stroke-width=".5"/>
-          <rect x="62" y="10" width="56" height="47" rx="4" fill="url(#cap-peche)"/>
-          <rect x="64" y="12" width="52" height="2" rx="1" fill="rgba(255,255,255,.08)"/>
-          <line x1="70" y1="15" x2="70" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="78" y1="15" x2="78" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="86" y1="15" x2="86" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="94" y1="15" x2="94" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="102" y1="15" x2="102" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/><line x1="110" y1="15" x2="110" y2="54" stroke="rgba(255,255,255,.05)" stroke-width=".5"/>
-          <line x1="64" y1="22" x2="116" y2="22" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="30" x2="116" y2="30" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="38" x2="116" y2="38" stroke="rgba(255,255,255,.04)" stroke-width=".5"/><line x1="64" y1="46" x2="116" y2="46" stroke="rgba(255,255,255,.04)" stroke-width=".5"/>
-          <line x1="63" y1="12" x2="63" y2="55" stroke="rgba(255,255,255,.06)" stroke-width=".5"/>
-          <rect x="50" y="195" width="80" height="52" rx="1" fill="rgba(11,10,9,.7)" stroke="rgba(214,169,74,.2)" stroke-width=".5"/>
-          <text x="90" y="216" text-anchor="middle" fill="#D9A94A" font-family="'Cormorant Garamond',serif" font-size="7" font-weight="500" letter-spacing="1.5">MAISON ÉCLIPSE</text>
-          <text x="90" y="232" text-anchor="middle" fill="#F6DFA0" font-family="'Cormorant Garamond',serif" font-size="6.5" font-weight="300" letter-spacing=".8">Pêche Soleil</text>
-          <line x1="90" y1="80" x2="90" y2="285" stroke="rgba(255,255,255,.025)" stroke-width="1"/>
-        </svg>
-        <div class="perfume-glow" style="background:var(--peche)"></div>
-      </div>
+      <p class="product-card-tagline">Gourmand, cerise, vanille</p>
+      <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
+    <a href="produits/peche-soleil.html" class="product-card fade-in">
+      <img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="200" height="547" loading="lazy">
       <h3>Pêche Soleil</h3>
-      <p class="perfume-tagline">Tropical, sucré, solaire</p>
-      <p class="perfume-meta">50 ml · Extrait de parfum · 30 €</p>
-      <div class="perfume-details"><div class="perfume-notes">
-        <div class="perfume-note-row"><span class="perfume-note-label">Tête</span><span class="perfume-note-value">pêche, fruit de la passion, gingembre</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Cœur</span><span class="perfume-note-value">monoï, jasmin</span></div>
-        <div class="perfume-note-row"><span class="perfume-note-label">Fond</span><span class="perfume-note-value">guimauve, rhum, ambre, musc blanc</span></div>
-      </div></div>
-      <p class="perfume-hint">Toucher pour les notes</p>
-    </article>
-
+      <p class="product-card-tagline">Tropical, sucré, solaire</p>
+      <p class="product-card-price">50 ml · Extrait de parfum · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
   </div>
 </section>
 
-<section class="closing">
-  <div class="closing-logo" aria-hidden="true">
-    <svg viewBox="0 0 700 700">
-      <defs>
-        <linearGradient id="close-soleil" gradientUnits="userSpaceOnUse" x1="-190" y1="-250" x2="190" y2="250">
-          <stop offset="0" stop-color="#F6DFA0"/><stop offset=".45" stop-color="#D9A94A"/><stop offset="1" stop-color="#A87423"/>
-        </linearGradient>
-      </defs>
-      <g transform="translate(350 350)" fill="url(#close-soleil)">
-        <mask id="close-ma"><circle r="108" fill="#fff"/><circle cx="-25" cy="17" r="97" fill="#000"/></mask>
-        <path fill-rule="evenodd" d="M0-336L0-131-44-131ZM0-336L0-131 44-131ZM3.58-288.37L37.35-131 3.58-131Z"/>
-        <path fill-rule="evenodd" d="M336 0L131 0 131-44ZM336 0L131 0 131 44ZM288.37 3.57L131 37.35 131 3.57Z"/>
-        <path fill-rule="evenodd" d="M0 336L0 131 44 131ZM0 336L0 131-44 131ZM-3.57 288.37L-37.35 131-3.57 131Z"/>
-        <path fill-rule="evenodd" d="M-336 0L-131 0-131 44ZM-336 0L-131 0-131-44ZM-288.37-3.57L-131-37.35-131-3.57Z"/>
-        <path fill-rule="evenodd" d="M0-136A136 136 0 1 1 0 136 136 136 0 1 1 0-136ZM0-126A126 126 0 1 0 0 126 126 126 0 1 0 0-126Z"/>
-        <circle r="108" mask="url(#close-ma)"/>
-      </g>
-    </svg>
-  </div>
-  <h2>Quatre extraits, une éclipse</h2>
-  <p>Chaque flacon capture un moment de lumière. Trouvez celui qui vous ressemble.</p>
-  <div class="closing-concentration">Extrait de parfum · 30% de concentration</div>
+<section class="home-closing">
+  <h2 class="fade-in">Quatre extraits, une éclipse</h2>
+  <p class="fade-in">Chaque flacon capture un moment de lumière. Trouvez celui qui vous ressemble.</p>
+  <a href="la-maison.html" class="home-closing-link fade-in">Découvrir la maison</a>
 </section>
 
-<footer class="footer"><p>&copy; Maison Éclipse</p></footer>
+<footer class="footer">
+  <div class="footer-links">
+    <a href="collection.html">La Collection</a>
+    <a href="la-maison.html">La Maison</a>
+  </div>
+  <p class="footer-copy">&copy; Maison Éclipse</p>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
 
-document.querySelectorAll('.perfume').forEach(card => {
-  card.addEventListener('click', () => {
-    card.querySelector('.perfume-details').classList.toggle('open');
+// Mobile nav toggle
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.nav');
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('nav-open');
+  toggle.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    nav.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
   });
 });
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!reduced) {
+  // Nav scroll state
   ScrollTrigger.create({
-    trigger: '.transition-down',
-    start: 'top 50%',
-    onEnter: () => document.querySelector('.nav').classList.add('scrolled'),
-    onLeaveBack: () => document.querySelector('.nav').classList.remove('scrolled')
+    trigger: '.home-transition',
+    start: 'top 80%',
+    onEnter: () => nav.classList.add('nav--scrolled'),
+    onLeaveBack: () => nav.classList.remove('nav--scrolled')
   });
 
-  const heroLune = document.querySelector('.hero-lune');
-  if (heroLune) {
-    gsap.to(heroLune, {
-      attr: { cx: 20 },
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
-    });
-  }
+  // Hero bottles subtle parallax on scroll
+  gsap.to('.bottles-hero img', {
+    y: -40, ease: 'none',
+    scrollTrigger: { trigger: '.home-hero', start: 'top top', end: 'bottom top', scrub: 1 }
+  });
 
-  gsap.fromTo('.transition-emblem',
-    { opacity: 0, scale: .9 },
-    { opacity: .6, scale: 1, scrollTrigger: { trigger: '.transition-down', start: 'top 70%', end: 'center center', scrub: 1 } }
+  // Transition emblem fade in/out
+  gsap.fromTo('.home-transition-emblem',
+    { opacity: 0, scale: .85 },
+    { opacity: .5, scale: 1, scrollTrigger: { trigger: '.home-transition', start: 'top 60%', end: 'center center', scrub: 1 } }
   );
-  gsap.to('.transition-emblem', {
+  gsap.to('.home-transition-emblem', {
     opacity: 0, immediateRender: false,
-    scrollTrigger: { trigger: '.transition-down', start: 'center center', end: 'bottom top', scrub: 1 }
+    scrollTrigger: { trigger: '.home-transition', start: 'center center', end: 'bottom top', scrub: 1 }
   });
 
   const transLune = document.querySelector('.trans-lune');
   if (transLune) {
     gsap.to(transLune, {
       attr: { cx: -30 },
-      scrollTrigger: { trigger: '.transition-down', start: 'top 80%', end: 'bottom top', scrub: 1 }
+      scrollTrigger: { trigger: '.home-transition', start: 'top 80%', end: 'bottom top', scrub: 1 }
     });
   }
 
-  gsap.fromTo('.story-eclipse', { opacity: 0, y: 30 }, {
-    opacity: 1, y: 0, duration: 1.2,
-    scrollTrigger: { trigger: '.story', start: 'top 65%', toggleActions: 'play none none reverse' }
-  });
-  gsap.fromTo('.story h2', { opacity: 0, y: 20 }, {
-    opacity: 1, y: 0, duration: 1, delay: .2,
-    scrollTrigger: { trigger: '.story', start: 'top 65%', toggleActions: 'play none none reverse' }
-  });
-  gsap.fromTo('.story p', { opacity: 0, y: 20 }, {
-    opacity: 1, y: 0, duration: 1, delay: .4,
-    scrollTrigger: { trigger: '.story', start: 'top 65%', toggleActions: 'play none none reverse' }
-  });
-
-  gsap.fromTo('.corona-ring', { opacity: 0, scale: .85 }, {
-    opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out',
-    scrollTrigger: { trigger: '.corona', start: 'top 65%', toggleActions: 'play none none reverse' }
-  });
-  gsap.to('.corona-text', {
-    opacity: .6, duration: 1, delay: .5,
-    scrollTrigger: { trigger: '.corona', start: 'top 65%', toggleActions: 'play none none reverse' }
-  });
-
-  gsap.utils.toArray('.perfume').forEach(el => {
-    gsap.fromTo(el, { opacity: 0, y: 40 }, {
+  // Fade-in elements
+  document.querySelectorAll('.fade-in').forEach(el => {
+    gsap.fromTo(el, { opacity: 0, y: 30 }, {
       opacity: 1, y: 0, duration: 1, ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
     });
   });
 
-  gsap.fromTo('.closing-logo', { opacity: 0, y: 20 }, {
-    opacity: 1, y: 0, duration: 1.2,
-    scrollTrigger: { trigger: '.closing', start: 'top 70%', toggleActions: 'play none none reverse' }
+  // Corona
+  gsap.fromTo('.corona-ring', { opacity: 0, scale: .85 }, {
+    opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out',
+    scrollTrigger: { trigger: '.home-corona', start: 'top 65%', toggleActions: 'play none none reverse' }
   });
-  gsap.fromTo('.closing h2', { opacity: 0 }, { opacity: 1, duration: 1, delay: .2,
-    scrollTrigger: { trigger: '.closing', start: 'top 70%', toggleActions: 'play none none reverse' }
-  });
-  gsap.fromTo('.closing p', { opacity: 0 }, { opacity: 1, duration: 1, delay: .3,
-    scrollTrigger: { trigger: '.closing', start: 'top 70%', toggleActions: 'play none none reverse' }
-  });
-  gsap.fromTo('.closing-concentration', { opacity: 0 }, { opacity: 1, duration: 1, delay: .5,
-    scrollTrigger: { trigger: '.closing', start: 'top 70%', toggleActions: 'play none none reverse' }
+  gsap.to('.corona-title', {
+    opacity: .6, duration: 1, delay: .5,
+    scrollTrigger: { trigger: '.home-corona', start: 'top 65%', toggleActions: 'play none none reverse' }
   });
 
 } else {
-  gsap.set(['.story-eclipse','.story h2','.story p','.corona-ring','.corona-text','.perfume','.closing-logo','.closing h2','.closing p','.closing-concentration','.transition-emblem'], { opacity: 1, y: 0 });
+  document.querySelectorAll('.fade-in').forEach(el => { el.classList.add('visible'); el.style.opacity = 1; el.style.transform = 'none'; });
+  nav.classList.add('nav--scrolled');
 }
 </script>
 </body>

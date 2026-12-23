@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pêche Soleil — Maison Éclipse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="nav" role="navigation" aria-label="Navigation principale">
+  <a href="../index.html" class="nav-brand">Maison Éclipse</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="../collection.html" class="active">La Collection</a></li>
+    <li><a href="../la-maison.html">La Maison</a></li>
+  </ul>
+</nav>
+
+<section class="product-hero">
+  <div class="product-hero-inner">
+    <img class="product-hero-img fade-in" src="../images/peche-soleil.png" alt="Pêche Soleil — Maison Éclipse" width="350" height="957">
+    <div class="product-hero-info">
+      <h1 class="fade-in">Pêche Soleil</h1>
+      <p class="product-hero-tagline fade-in">Tropical, sucré, solaire</p>
+      <p class="product-hero-meta fade-in">50 ml · Extrait de parfum · 30 €</p>
+      <div class="product-notes fade-in">
+        <div class="product-note">
+          <span class="product-note-label">Tête</span>
+          <span class="product-note-value">Pêche, fruit de la passion, gingembre</span>
+        </div>
+        <div class="product-note">
+          <span class="product-note-label">Cœur</span>
+          <span class="product-note-value">Monoï, jasmin</span>
+        </div>
+        <div class="product-note">
+          <span class="product-note-label">Fond</span>
+          <span class="product-note-value">Guimauve, rhum, ambre, musc blanc</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="product-description">
+  <div class="product-description-inner">
+    <h2 class="fade-in">Le dernier rayon</h2>
+    <p class="fade-in">Pêche Soleil est le parfum de la lumière qui revient après l'éclipse. La pêche juteuse et le fruit de la passion explosent comme un lever de soleil tropical. Le monoï et le jasmin rappellent la chaleur d'une peau dorée. Le fond de guimauve et de rhum laisse un sillage doux, addictif, comme un été qui ne veut pas finir.</p>
+  </div>
+</section>
+
+<section class="product-cta">
+  <a href="../collection.html" class="fade-in">Voir la collection</a>
+</section>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="../collection.html">La Collection</a>
+    <a href="../la-maison.html">La Maison</a>
+  </div>
+  <p class="footer-copy">&copy; Maison Éclipse</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav');
+toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.fade-in').forEach(el=>{gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}})});
+}else{document.querySelectorAll('.fade-in').forEach(el=>{el.style.opacity=1;el.style.transform='none'})}
+</script>
+</body>
+</html>

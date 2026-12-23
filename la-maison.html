@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Maison — Maison Éclipse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav" role="navigation" aria-label="Navigation principale">
+  <a href="index.html" class="nav-brand">Maison Éclipse</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="collection.html">La Collection</a></li>
+    <li><a href="la-maison.html" class="active">La Maison</a></li>
+  </ul>
+</nav>
+
+<header class="page-header">
+  <h1>La Maison</h1>
+  <p>Il faut deux astres pour faire une éclipse</p>
+</header>
+
+<div class="maison-content">
+
+  <section class="maison-section fade-in">
+    <h2>Notre histoire</h2>
+    <p>Maison Éclipse est née de la rencontre de deux passions. Comme la lune et le soleil qui doivent s'aligner pour créer une éclipse, il a fallu deux regards sur la parfumerie pour donner naissance à cette collection.</p>
+    <p style="margin-top:1rem">Nous croyons qu'un grand parfum ne devrait pas être un privilège. Nos extraits capturent l'essence de ce moment rare où la lumière se transforme — quand l'ordinaire devient extraordinaire.</p>
+  </section>
+
+  <section class="maison-section fade-in">
+    <h2>L'extrait de parfum</h2>
+    <p>Chaque flacon de Maison Éclipse est un extrait de parfum concentré à 30&nbsp;%. C'est la plus haute concentration en parfumerie : là où une eau de toilette contient 5 à 15&nbsp;% d'huiles parfumées, et une eau de parfum 15 à 20&nbsp;%, notre extrait en contient 30&nbsp;%.</p>
+    <div class="maison-concentration">
+      <strong>30 % de concentration</strong><br>
+      <span style="font-size:.75rem;opacity:.6;margin-top:.3rem;display:inline-block">Eau de toilette 5-15 % · Eau de parfum 15-20 % · Extrait de parfum 20-40 %</span>
+    </div>
+    <p style="margin-top:1.5rem">Le résultat : un sillage plus riche, plus profond, qui tient toute la journée. Quelques touches suffisent.</p>
+  </section>
+
+  <section class="maison-section fade-in">
+    <h2>L'éclipse</h2>
+    <p>Une éclipse de soleil, c'est quand la lune passe exactement entre la Terre et le soleil. Pendant quelques minutes, il fait nuit en plein jour. Autour du disque noir, un anneau de lumière — la couronne — brille d'une beauté qu'on ne voit nulle part ailleurs.</p>
+    <p style="margin-top:1rem">C'est ce moment que nos parfums capturent : rare, intense, inoubliable. Chaque nom de notre collection — Santal Lunaire, Rouge Minuit, Cerise Astrale, Pêche Soleil — raconte une étape de ce voyage entre la lumière et l'ombre.</p>
+  </section>
+
+  <section class="maison-section fade-in">
+    <h2>La collection</h2>
+    <p>Quatre extraits, un seul format : 50 ml en flacon de verre transparent, bouchon noir texturé. Chaque parfum explore une famille olfactive différente, du boisé crémeux au tropical solaire, en passant par le fruité rosé et le gourmand vanillé.</p>
+    <p style="margin-top:1.5rem">
+      <a href="collection.html" style="border-bottom:1px solid rgba(214,169,74,.3);padding-bottom:2px;font-size:.85rem;letter-spacing:.1em">Découvrir la collection →</a>
+    </p>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="collection.html">La Collection</a>
+    <a href="la-maison.html">La Maison</a>
+  </div>
+  <p class="footer-copy">&copy; Maison Éclipse</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav');
+toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.fade-in').forEach(el=>{gsap.fromTo(el,{opacity:0,y:30},{opacity:1,y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}})});
+}else{document.querySelectorAll('.fade-in').forEach(el=>{el.style.opacity=1;el.style.transform='none'})}
+</script>
+</body>
+</html>
