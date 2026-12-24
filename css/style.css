@@ -79,17 +79,28 @@ img{max-width:100%;height:auto;display:block}
   .footer-logo{height:40px}
 }
 
-/* ─── TRUST BAR ─── */
-.trust-bar{
-  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;
-  padding:1rem 2rem;
-  background:var(--gold);
+/* ─── MARQUEE ─── */
+.marquee-wrap{
+  overflow:hidden;background:var(--gold);padding:.7rem 0;
 }
-.trust-item{
+.marquee-track{
+  display:flex;align-items:center;gap:0;white-space:nowrap;
+  animation:marquee 25s linear infinite;
+  width:max-content;
+}
+.marquee-item{
   font-family:var(--sans);font-size:.6rem;font-weight:600;
   letter-spacing:.15em;text-transform:uppercase;color:var(--noir);
+  padding:0 1.5rem;
 }
-@media(max-width:600px){.trust-bar{gap:1.2rem}.trust-item{font-size:.5rem;letter-spacing:.1em}}
+.marquee-sep{
+  font-size:.45rem;color:rgba(28,25,21,.4);
+}
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-33.333%)}
+}
+@media(max-width:600px){.marquee-item{font-size:.5rem;letter-spacing:.1em;padding:0 1rem}}
 
 /* ─── SECTION ─── */
 .section-eyebrow{

@@ -76,12 +76,6 @@
   <div class="nav-overlay"></div>
 </nav>
 
-<div class="trust-bar">
-  <span class="trust-item">Extrait de parfum 30 %</span>
-  <span class="trust-item">50 ml</span>
-  <span class="trust-item">Livraison France &amp; Belgique</span>
-</div>
-
 <section class="hero">
   <img class="hero-logo" src="marque/logo/embleme-sombre.svg" alt="" aria-hidden="true">
   <div class="hero-bottles">
@@ -95,6 +89,29 @@
   <a href="collection.html" class="btn btn--outline hero-cta">Découvrir la collection</a>
 </section>
 
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Extrait de parfum 30 %</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">50 ml</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Livraison France &amp; Belgique</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Extrait de parfum 30 %</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">50 ml</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Livraison France &amp; Belgique</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Extrait de parfum 30 %</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">50 ml</span>
+    <span class="marquee-sep">✦</span>
+    <span class="marquee-item">Livraison France &amp; Belgique</span>
+    <span class="marquee-sep">✦</span>
+  </div>
+</div>
+
 <div class="transition-section" aria-hidden="true"></div>
 
 <section class="intro">
@@ -106,28 +123,28 @@
 <section class="preview">
   <p class="section-eyebrow reveal">La collection</p>
   <div class="collection-grid">
-    <a href="produits/santal-lunaire.html" class="product-card reveal">
+    <a href="produits/santal-lunaire.html" class="product-card">
       <img class="product-card-img" src="images/santal-lunaire.png" alt="Santal Lunaire" width="110" height="301" loading="lazy">
       <h3>Santal Lunaire</h3>
       <p class="product-card-tagline">Boisé, poudré, crémeux</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/rouge-minuit.html" class="product-card reveal">
+    <a href="produits/rouge-minuit.html" class="product-card">
       <img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301" loading="lazy">
       <h3>Rouge Minuit</h3>
       <p class="product-card-tagline">Fruité, rosé, épicé</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/cerise-astrale.html" class="product-card reveal">
+    <a href="produits/cerise-astrale.html" class="product-card">
       <img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301" loading="lazy">
       <h3>Cerise Astrale</h3>
       <p class="product-card-tagline">Gourmand, cerise, vanille</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/peche-soleil.html" class="product-card reveal">
+    <a href="produits/peche-soleil.html" class="product-card">
       <img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301" loading="lazy">
       <h3>Pêche Soleil</h3>
       <p class="product-card-tagline">Tropical, sucré, solaire</p>
@@ -297,11 +314,11 @@ if(!reduced){
   gsap.to('.hero-logo',{y:-15,opacity:.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   // stagger collection cards
   gsap.utils.toArray('.collection-grid .product-card').forEach((card,i)=>{
-    gsap.from(card,{y:40,opacity:0,duration:.8,delay:i*.12,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 90%',toggleActions:'play none none none'}});
+    gsap.fromTo(card,{y:40,opacity:0},{y:0,opacity:1,duration:.8,delay:i*.12,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 92%',toggleActions:'play none none none'}});
   });
   // stagger testimonials
   gsap.utils.toArray('.testimonial').forEach((t,i)=>{
-    gsap.from(t,{y:30,opacity:0,duration:.7,delay:i*.15,ease:'power2.out',scrollTrigger:{trigger:t,start:'top 90%',toggleActions:'play none none none'}});
+    gsap.fromTo(t,{y:30,opacity:0},{y:0,opacity:1,duration:.7,delay:i*.15,ease:'power2.out',scrollTrigger:{trigger:t,start:'top 92%',toggleActions:'play none none none'}});
   });
   const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
