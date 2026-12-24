@@ -28,6 +28,17 @@
 .hero-cta{margin-top:2.5rem}
 
 .transition-section{height:50vh;background:linear-gradient(to bottom,var(--creme) 0%,#ebe6dc 25%,#c4bba8 50%,#6B6560 75%,var(--noir) 100%)}
+@media(max-width:768px){
+  .hero{min-height:auto;padding:5rem 1.5rem 3rem}
+  .hero-logo{width:60px;margin-bottom:1.5rem}
+  .hero-bottle img{width:clamp(60px,20vw,80px)}
+  .hero-title{margin-top:1.8rem;font-size:1.6rem}
+  .hero-cta{margin-top:1.8rem}
+  .transition-section{height:30vh}
+  .intro{padding:5rem 1.5rem}
+  .benefits{padding:3rem 1.5rem}
+  .closing{padding:4rem 1.5rem}
+}
 
 .intro{padding:8rem 2rem;text-align:center;background:var(--noir)}
 .intro h2{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:300;line-height:1.4;letter-spacing:.04em;color:#e8e4de;max-width:480px;margin:0 auto}
