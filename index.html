@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maison Éclipse — Extrait de Parfum</title>
+<link rel="icon" type="image/svg+xml" href="marque/logo/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -69,8 +70,10 @@
   <ul class="nav-links">
     <li><a href="collection.html">Collection</a></li>
     <li><a href="la-maison.html">La Maison</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <div class="nav-overlay"></div>
 </nav>
 
 <div class="trust-bar">
@@ -110,21 +113,21 @@
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/rouge-minuit.html" class="product-card reveal reveal-delay-1">
+    <a href="produits/rouge-minuit.html" class="product-card reveal">
       <img class="product-card-img" src="images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301" loading="lazy">
       <h3>Rouge Minuit</h3>
       <p class="product-card-tagline">Fruité, rosé, épicé</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/cerise-astrale.html" class="product-card reveal reveal-delay-2">
+    <a href="produits/cerise-astrale.html" class="product-card reveal">
       <img class="product-card-img" src="images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301" loading="lazy">
       <h3>Cerise Astrale</h3>
       <p class="product-card-tagline">Gourmand, cerise, vanille</p>
       <p class="product-card-price">50 ml · 30 €</p>
       <span class="product-card-link">Découvrir</span>
     </a>
-    <a href="produits/peche-soleil.html" class="product-card reveal reveal-delay-3">
+    <a href="produits/peche-soleil.html" class="product-card reveal">
       <img class="product-card-img" src="images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301" loading="lazy">
       <h3>Pêche Soleil</h3>
       <p class="product-card-tagline">Tropical, sucré, solaire</p>
@@ -134,6 +137,30 @@
   </div>
   <div class="preview-cta reveal">
     <a href="collection.html" class="btn btn--outline-light">Voir toute la collection</a>
+  </div>
+</section>
+
+<section class="testimonials">
+  <p class="section-eyebrow reveal">Avis clients</p>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-text">« Le sillage dure toute la journée. On me demande toujours ce que je porte. »</p>
+      <p class="testimonial-author">Sarah L.</p>
+      <p class="testimonial-product">Santal Lunaire</p>
+    </div>
+    <div class="testimonial reveal reveal-delay-1">
+      <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-text">« Un parfum gourmand sans être écœurant. La cerise est parfaitement dosée. »</p>
+      <p class="testimonial-author">Inès M.</p>
+      <p class="testimonial-product">Cerise Astrale</p>
+    </div>
+    <div class="testimonial reveal reveal-delay-2">
+      <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-text">« La qualité est impressionnante pour le prix. Je ne reviendrai pas aux grandes marques. »</p>
+      <p class="testimonial-author">Youssef K.</p>
+      <p class="testimonial-product">Rouge Minuit</p>
+    </div>
   </div>
 </section>
 
@@ -157,20 +184,28 @@
   </div>
 </section>
 
-<section class="faq-section">
+<section class="faq-section" id="faq">
   <p class="section-eyebrow section-eyebrow--light reveal" style="color:var(--gris)">Questions fréquentes</p>
   <div class="faq-grid">
     <div class="faq-item reveal">
-      <h3>Quelle est la différence avec une eau de parfum ?</h3>
-      <p>Nos extraits sont concentrés à 30 %, contre 15 à 20 % pour une eau de parfum. Le sillage est plus profond et la tenue beaucoup plus longue.</p>
+      <button class="faq-question" aria-expanded="false"><h3>Quelle est la différence avec une eau de parfum ?</h3><span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><p>Nos extraits sont concentrés à 30 %, contre 15 à 20 % pour une eau de parfum. Le sillage est plus profond et la tenue beaucoup plus longue.</p></div>
     </div>
     <div class="faq-item reveal">
-      <h3>Où livrez-vous ?</h3>
-      <p>Nous livrons en France métropolitaine, en Belgique et dans les pays francophones voisins.</p>
+      <button class="faq-question" aria-expanded="false"><h3>Où livrez-vous ?</h3><span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><p>Nous livrons en France métropolitaine, en Belgique et dans les pays francophones voisins.</p></div>
     </div>
     <div class="faq-item reveal">
-      <h3>Comment choisir son parfum ?</h3>
-      <p>Chaque fiche produit détaille les notes de tête, de cœur et de fond. Pour un premier achat, Santal Lunaire plaît au plus grand nombre.</p>
+      <button class="faq-question" aria-expanded="false"><h3>Comment choisir son parfum ?</h3><span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><p>Chaque fiche produit détaille les notes de tête, de cœur et de fond. Pour un premier achat, Santal Lunaire plaît au plus grand nombre.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false"><h3>Combien de temps tient le parfum ?</h3><span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><p>Grâce à la concentration de 30 %, nos extraits tiennent en moyenne 10 à 12 heures sur la peau, et encore plus longtemps sur les vêtements.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false"><h3>Peut-on retourner un produit ?</h3><span class="faq-icon" aria-hidden="true"></span></button>
+      <div class="faq-answer"><p>Oui, vous disposez de 14 jours après réception pour retourner un produit non ouvert, conformément à la législation européenne.</p></div>
     </div>
   </div>
 </section>
@@ -204,7 +239,13 @@
     <div class="footer-col">
       <h4>Maison Éclipse</h4>
       <a href="la-maison.html">Notre histoire</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V13.2a8.16 8.16 0 005.58 2.17v-3.45a4.85 4.85 0 01-3.77-1.46V6.69h3.77z"/></svg></a>
+        <a href="#" aria-label="Snapchat"><svg viewBox="0 0 24 24"><path d="M12.166 3c.796 0 3.495.223 4.769 3.073.426.953.322 2.559.236 3.905l-.003.048c-.01.166-.02.332-.027.49a.597.597 0 00.332.567c.212.112.448.169.687.169a2.1 2.1 0 00.544-.074l.03-.008c.095-.027.19-.041.287-.041.192 0 .395.048.546.206.198.207.199.489.004.74-.323.418-.903.642-1.195.753l-.066.025a.682.682 0 00-.42.544c-.012.097-.002.194.03.287.306.878.864 1.655 1.613 2.248a4.87 4.87 0 001.618.858l.065.023c.17.062.396.144.419.37.028.277-.302.52-.63.65a7.072 7.072 0 01-1.37.401c-.067.013-.125.034-.143.11-.023.097-.051.198-.082.3-.06.195-.19.303-.406.303a2.5 2.5 0 01-.354-.043 5.63 5.63 0 00-.978-.099 3.86 3.86 0 00-.62.051c-.386.063-.764.233-1.185.424C14.898 19.68 13.882 20.2 12.21 20.2h-.045c-1.672 0-2.692-.52-3.633-1.004-.42-.191-.799-.361-1.184-.424a3.86 3.86 0 00-.62-.051c-.365 0-.686.054-.978.099a2.5 2.5 0 01-.355.043c-.214 0-.345-.108-.405-.303-.031-.102-.06-.203-.082-.3-.019-.076-.076-.097-.143-.11a7.07 7.07 0 01-1.37-.401c-.328-.13-.658-.373-.63-.65.023-.226.249-.308.42-.37l.064-.023a4.87 4.87 0 001.618-.858 4.49 4.49 0 001.613-2.248.555.555 0 00.03-.287.682.682 0 00-.42-.544l-.066-.025c-.292-.111-.872-.335-1.195-.753-.195-.251-.194-.533.004-.74.151-.158.354-.206.546-.206.097 0 .192.014.287.041l.03.008c.173.049.355.074.544.074.239 0 .475-.057.687-.169a.597.597 0 00.332-.568c-.008-.157-.017-.323-.027-.489l-.003-.048c-.086-1.346-.19-2.952.236-3.905C8.505 3.223 11.204 3 12 3h.166z"/></svg></a>
+      </div>
     </div>
     <div class="footer-col">
       <h4>Informations</h4>
@@ -223,9 +264,21 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
-const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav');
-toggle.addEventListener('click',()=>{const o=nav.classList.toggle('nav-open');toggle.setAttribute('aria-expanded',o)});
-document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false')}));
+const toggle=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav'),overlay=document.querySelector('.nav-overlay');
+function openMenu(){nav.classList.add('nav-open');toggle.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+function closeMenu(){nav.classList.remove('nav-open');toggle.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+toggle.addEventListener('click',()=>{nav.classList.contains('nav-open')?closeMenu():openMenu()});
+if(overlay)overlay.addEventListener('click',closeMenu);
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',closeMenu));
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement,answer=item.querySelector('.faq-answer'),open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight='0';i.querySelector('.faq-question').setAttribute('aria-expanded','false')});
+    if(!open){item.classList.add('open');answer.style.maxHeight=answer.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}
+  });
+});
 
 const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!reduced){
@@ -239,7 +292,17 @@ if(!reduced){
     onEnter:()=>{nav.classList.remove('nav--dark');nav.classList.add('nav--scrolled')},
     onLeaveBack:()=>{nav.classList.remove('nav--scrolled');nav.classList.add('nav--dark')}
   });
-  gsap.to('.hero-bottles',{y:-20,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  // parallax on hero bottles
+  gsap.to('.hero-bottles',{y:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  gsap.to('.hero-logo',{y:-15,opacity:.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  // stagger collection cards
+  gsap.utils.toArray('.collection-grid .product-card').forEach((card,i)=>{
+    gsap.from(card,{y:40,opacity:0,duration:.8,delay:i*.12,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 90%',toggleActions:'play none none none'}});
+  });
+  // stagger testimonials
+  gsap.utils.toArray('.testimonial').forEach((t,i)=>{
+    gsap.from(t,{y:30,opacity:0,duration:.7,delay:i*.15,ease:'power2.out',scrollTrigger:{trigger:t,start:'top 90%',toggleActions:'play none none none'}});
+  });
   const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 }else{
