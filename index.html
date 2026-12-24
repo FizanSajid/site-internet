@@ -16,9 +16,9 @@
   background:var(--creme);overflow:hidden;padding:6rem 2rem 4rem;
 }
 .hero-logo{width:clamp(60px,10vw,90px);height:auto;margin-bottom:2rem;opacity:.9}
-.hero-bottles{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,20px)}
-.hero-bottle{display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
-.hero-bottle img{width:clamp(65px,9vw,110px);height:auto}
+.hero-bottles{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.5vw,16px)}
+.hero-bottle{display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94);border-radius:4px;overflow:hidden}
+.hero-bottle img{width:clamp(70px,12vw,140px);height:auto;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:4px}
 .hero-bottle:nth-child(1){transform:translateY(-4px)}
 .hero-bottle:nth-child(2){transform:translateY(0)}
 .hero-bottle:nth-child(3){transform:translateY(-2px)}
@@ -32,7 +32,7 @@
 @media(max-width:768px){
   .hero{min-height:auto;padding:5rem 1.5rem 3rem}
   .hero-logo{width:60px;margin-bottom:1.5rem}
-  .hero-bottle img{width:clamp(60px,20vw,80px)}
+  .hero-bottle img{width:clamp(65px,22vw,100px)}
   .hero-title{margin-top:1.8rem;font-size:1.6rem}
   .hero-cta{margin-top:1.8rem}
   .transition-section{height:30vh}
@@ -79,10 +79,10 @@
 <section class="hero">
   <img class="hero-logo" src="marque/logo/embleme-sombre.svg" alt="" aria-hidden="true">
   <div class="hero-bottles">
-    <a href="produits/santal-lunaire.html" class="hero-bottle"><img src="images/santal-lunaire.png" alt="Santal Lunaire" width="110" height="301"></a>
-    <a href="produits/rouge-minuit.html" class="hero-bottle"><img src="images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301"></a>
-    <a href="produits/cerise-astrale.html" class="hero-bottle"><img src="images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301"></a>
-    <a href="produits/peche-soleil.html" class="hero-bottle"><img src="images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301"></a>
+    <a href="produits/santal-lunaire.html" class="hero-bottle"><img src="images/santal-lunaire/eclipse.jpg" alt="Santal Lunaire" width="800" height="800"></a>
+    <a href="produits/rouge-minuit.html" class="hero-bottle"><img src="images/rouge-minuit/eclipse.jpg" alt="Rouge Minuit" width="800" height="800"></a>
+    <a href="produits/cerise-astrale.html" class="hero-bottle"><img src="images/cerise-astrale/eclipse.jpg" alt="Cerise Astrale" width="800" height="800"></a>
+    <a href="produits/peche-soleil.html" class="hero-bottle"><img src="images/peche-soleil/eclipse.jpg" alt="Pêche Soleil" width="800" height="800"></a>
   </div>
   <h1 class="hero-title">Maison Éclipse</h1>
   <p class="hero-sub">Extrait de parfum</p>
