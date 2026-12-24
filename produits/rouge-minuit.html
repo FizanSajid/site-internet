@@ -11,10 +11,15 @@
 <link rel="stylesheet" href="../css/style.css">
 <style>
 .pdp-hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8rem 2rem 4rem;background:linear-gradient(180deg,var(--creme) 0%,#f5f0e8 100%);overflow:hidden}
-.pdp-hero-inner{max-width:1100px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.pdp-hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
-.pdp-hero-img{width:100%;max-width:380px;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.08));transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
-.pdp-hero-visual:hover .pdp-hero-img{transform:scale(1.02) translateY(-4px)}
+.pdp-hero-inner{max-width:1100px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.pdp-hero-gallery{position:relative;display:flex;flex-direction:column;gap:1rem}
+.pdp-hero-main{position:relative;overflow:hidden;border-radius:4px;cursor:pointer}
+.pdp-hero-img{width:100%;height:auto;display:block;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.pdp-hero-main:hover .pdp-hero-img{transform:scale(1.03)}
+.pdp-hero-thumbs{display:flex;gap:.75rem}
+.pdp-hero-thumb{width:72px;height:72px;border-radius:3px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .3s,opacity .3s;opacity:.6}
+.pdp-hero-thumb:hover,.pdp-hero-thumb.active{border-color:var(--gold);opacity:1}
+.pdp-hero-thumb img{width:100%;height:100%;object-fit:cover}
 .pdp-hero-info{padding:1rem 0}
 .pdp-eyebrow{font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;font-weight:500;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
 .pdp-title{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:300;letter-spacing:.04em;color:var(--noir);line-height:1.1;margin-bottom:.8rem}
@@ -26,17 +31,9 @@
 .pdp-desc{font-family:var(--serif);font-size:1rem;font-weight:300;line-height:2;color:var(--gris-dark);margin-bottom:1.5rem;max-width:420px}
 .pdp-notes-compact{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
 .pdp-notes-compact span{padding:.35rem .9rem;border:1px solid rgba(0,0,0,.08);border-radius:20px;font-family:var(--sans);font-size:.6rem;letter-spacing:.08em;font-weight:500;text-transform:uppercase;color:var(--gris-dark)}
-.pdp-showcase{padding:6rem 2rem;background:var(--noir);overflow:hidden}
-.pdp-showcase-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center}
-.pdp-showcase-img{width:100%;max-width:420px;height:auto;filter:drop-shadow(0 15px 50px rgba(0,0,0,.3))}
-.pdp-showcase-text h2{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:300;letter-spacing:.04em;color:#e8e4de;margin-bottom:1.5rem;line-height:1.3}
-.pdp-showcase-text p{font-family:var(--serif);font-size:.95rem;font-weight:300;line-height:2;color:var(--gris);margin-bottom:1.5rem}
-.pdp-accordion{padding:5rem 2rem;background:var(--creme)}
-.pdp-accordion-inner{max-width:700px;margin:0 auto}
-.pdp-accordion-title{font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:300;letter-spacing:.06em;color:var(--noir);margin-bottom:2.5rem;text-align:center}
 .pdp-acc-item{border-bottom:1px solid rgba(0,0,0,.08)}
 .pdp-acc-item:first-child{border-top:1px solid rgba(0,0,0,.08)}
-.pdp-acc-btn{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0;font-family:var(--sans);font-size:.65rem;letter-spacing:.2em;font-weight:600;text-transform:uppercase;color:var(--noir);transition:color .3s}
+.pdp-acc-btn{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;font-weight:600;text-transform:uppercase;color:var(--noir);transition:color .3s}
 .pdp-acc-btn:hover{color:var(--gold)}
 .pdp-acc-icon{width:12px;height:12px;position:relative;flex-shrink:0}
 .pdp-acc-icon::before,.pdp-acc-icon::after{content:'';position:absolute;background:var(--noir);transition:transform .3s,opacity .3s}
@@ -44,21 +41,40 @@
 .pdp-acc-icon::after{width:1px;height:12px;top:0;left:50%;transform:translateX(-50%)}
 .pdp-acc-item.open .pdp-acc-icon::after{transform:translateX(-50%) rotate(90deg);opacity:0}
 .pdp-acc-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.25,.46,.45,.94)}
-.pdp-acc-content{padding:0 0 2rem}
-.pdp-acc-content p{font-family:var(--serif);font-size:.92rem;font-weight:300;line-height:1.9;color:var(--gris-dark);margin-bottom:.8rem}
+.pdp-acc-content{padding:0 0 1.5rem}
+.pdp-acc-content p{font-family:var(--serif);font-size:.9rem;font-weight:300;line-height:1.9;color:var(--gris-dark);margin-bottom:.6rem}
 .pdp-acc-content p:last-child{margin-bottom:0}
-.pdp-notes-pyramid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:.5rem}
-.pdp-note-col{text-align:center;padding:1.2rem .8rem}
-.pdp-note-label{font-family:var(--sans);font-size:.5rem;letter-spacing:.25em;font-weight:600;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.pdp-notes-pyramid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem}
+.pdp-note-col{text-align:center;padding:1rem .5rem}
+.pdp-note-label{font-family:var(--sans);font-size:.5rem;letter-spacing:.25em;font-weight:600;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
 .pdp-note-items{list-style:none}
-.pdp-note-items li{font-family:var(--serif);font-size:.88rem;font-weight:300;color:var(--gris-dark);line-height:2}
+.pdp-note-items li{font-family:var(--serif);font-size:.85rem;font-weight:300;color:var(--gris-dark);line-height:2}
+.pdp-showcase{padding:5rem 2rem;background:var(--noir);overflow:hidden}
+.pdp-showcase-inner{max-width:1100px;margin:0 auto;text-align:center}
+.pdp-showcase-heading{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);font-weight:300;letter-spacing:.04em;color:#e8e4de;margin-bottom:.8rem}
+.pdp-showcase-sub{font-family:var(--serif);font-size:.95rem;font-weight:300;line-height:1.9;color:var(--gris);margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto}
+.pdp-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pdp-gallery-item{overflow:hidden;border-radius:4px;position:relative}
+.pdp-gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+.pdp-gallery-item:hover img{transform:scale(1.05)}
 .pdp-related{padding:5rem 2rem;background:var(--noir)}
 .pdp-related-title{text-align:center;font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:300;letter-spacing:.06em;color:#e8e4de;margin-bottom:3rem}
 .pdp-related-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
 @media(max-width:800px){
-  .pdp-hero{padding:6rem 1.5rem 3rem;min-height:auto}.pdp-hero-inner{grid-template-columns:1fr;text-align:center;gap:2rem}.pdp-hero-img{max-width:260px;margin:0 auto}.pdp-meta{justify-content:center}.pdp-desc{margin-left:auto;margin-right:auto}.pdp-notes-compact{justify-content:center}
-  .pdp-showcase{padding:4rem 1.5rem}.pdp-showcase-inner{grid-template-columns:1fr;text-align:center;gap:2rem}.pdp-showcase-img{max-width:280px;margin:0 auto}
-  .pdp-accordion{padding:3rem 1.5rem}.pdp-notes-pyramid{grid-template-columns:1fr;gap:.5rem}
+  .pdp-hero{padding:6rem 1.5rem 3rem;min-height:auto}
+  .pdp-hero-inner{grid-template-columns:1fr;gap:2rem}
+  .pdp-hero-gallery{order:-1}
+  .pdp-hero-info{text-align:center}
+  .pdp-hero-img{max-width:100%}
+  .pdp-hero-thumbs{justify-content:center}
+  .pdp-meta{justify-content:center}
+  .pdp-desc{margin-left:auto;margin-right:auto}
+  .pdp-notes-compact{justify-content:center}
+  .pdp-showcase{padding:3rem 1.5rem}
+  .pdp-gallery{grid-template-columns:1fr 1fr;gap:.8rem}
+  .pdp-gallery-item:last-child{grid-column:1/-1}
+  .pdp-gallery-item:last-child img{max-height:300px}
+  .pdp-notes-pyramid{grid-template-columns:1fr;gap:.5rem}
   .pdp-related-grid{grid-template-columns:1fr;max-width:300px;gap:1.5rem}
 }
 </style>
@@ -79,8 +95,14 @@
 
 <section class="pdp-hero">
   <div class="pdp-hero-inner">
-    <div class="pdp-hero-visual">
-      <img class="pdp-hero-img reveal" src="../images/rouge-minuit/flacon-face.jpg" alt="Rouge Minuit — flacon" width="800" height="800">
+    <div class="pdp-hero-gallery">
+      <div class="pdp-hero-main reveal">
+        <img class="pdp-hero-img" id="mainImg" src="../images/rouge-minuit/flacon-pierre.webp" alt="Rouge Minuit — flacon sur socle" width="800" height="800">
+      </div>
+      <div class="pdp-hero-thumbs reveal">
+        <div class="pdp-hero-thumb active" data-src="../images/rouge-minuit/flacon-pierre.webp"><img src="../images/rouge-minuit/flacon-pierre.webp" alt="Vue podium" loading="lazy"></div>
+        <div class="pdp-hero-thumb" data-src="../images/rouge-minuit/flacon-notes.webp"><img src="../images/rouge-minuit/flacon-notes.webp" alt="Carte des notes" loading="lazy"></div>
+      </div>
     </div>
     <div class="pdp-hero-info">
       <p class="pdp-eyebrow reveal">Extrait de parfum · 002</p>
@@ -95,65 +117,60 @@
       <div class="pdp-notes-compact reveal">
         <span>Fruits rouges</span><span>Rose</span><span>Cerise</span><span>Musc</span><span>Baie rose</span>
       </div>
+      <div class="pdp-acc-inline reveal">
+        <div class="pdp-acc-item">
+          <button class="pdp-acc-btn" aria-expanded="false"><span>Inspiration</span><span class="pdp-acc-icon" aria-hidden="true"></span></button>
+          <div class="pdp-acc-body"><div class="pdp-acc-content">
+            <p>Rouge Minuit s'inspire de l'univers fruité et rosé de la maison Dior avec Rouge Trafalgar. Nous avons voulu capturer cette explosion de fruits rouges portée par la rose, ce contraste entre la vivacité du départ et la profondeur veloutée du fond.</p>
+            <p>Notre version pousse le contraste plus loin : les fruits rouges sont plus francs, la rose plus présente, et le fond de musc et bois ambré donne un sillage plus sombre, plus nocturne — d'où son nom.</p>
+          </div></div>
+        </div>
+        <div class="pdp-acc-item">
+          <button class="pdp-acc-btn" aria-expanded="false"><span>Notes olfactives</span><span class="pdp-acc-icon" aria-hidden="true"></span></button>
+          <div class="pdp-acc-body"><div class="pdp-acc-content">
+            <div class="pdp-notes-pyramid">
+              <div class="pdp-note-col">
+                <p class="pdp-note-label">Tête</p>
+                <ul class="pdp-note-items"><li>Fruits rouges</li><li>Cerise</li><li>Baie rose</li></ul>
+              </div>
+              <div class="pdp-note-col">
+                <p class="pdp-note-label">Cœur</p>
+                <ul class="pdp-note-items"><li>Rose turque</li><li>Rose bulgare</li></ul>
+              </div>
+              <div class="pdp-note-col">
+                <p class="pdp-note-label">Fond</p>
+                <ul class="pdp-note-items"><li>Musc</li><li>Bois ambré</li></ul>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div class="pdp-acc-item">
+          <button class="pdp-acc-btn" aria-expanded="false"><span>Conseils d'application</span><span class="pdp-acc-icon" aria-hidden="true"></span></button>
+          <div class="pdp-acc-body"><div class="pdp-acc-content">
+            <p>Rouge Minuit se porte idéalement sur les poignets et dans le cou. Les notes fruitées s'expriment mieux sur une peau légèrement hydratée — appliquez une crème non parfumée avant la pulvérisation.</p>
+            <p>Deux pulvérisations suffisent grâce à la concentration de 30 %. Parfait pour les soirées et toutes les occasions qui appellent une présence affirmée mais élégante.</p>
+          </div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="pdp-showcase">
   <div class="pdp-showcase-inner">
-    <div class="reveal">
-      <img class="pdp-showcase-img" src="../images/rouge-minuit/flacon-incline.jpg" alt="Rouge Minuit — vue inclinée" width="800" height="800" loading="lazy">
-    </div>
-    <div class="pdp-showcase-text">
-      <p class="pdp-eyebrow reveal">L'éclipse de rose</p>
-      <h2 class="reveal">Un rouge qui ne s'éteint pas</h2>
-      <p class="reveal">Rouge Minuit est un parfum de contrastes. En surface, les fruits rouges éclatent — fraise, cassis, framboise — avec une fraîcheur presque acidulée. Mais en dessous, la rose turque et la rose bulgare apportent une profondeur inattendue, comme une robe de velours sous des lumières vives.</p>
-      <p class="reveal">La baie rose ajoute une pointe d'épice qui relie le fruité au floral. En fond, le musc et le bois ambré ancrent le tout : ce n'est plus un fruit, c'est un souvenir.</p>
-    </div>
-  </div>
-</section>
-
-<section class="pdp-accordion">
-  <div class="pdp-accordion-inner">
-    <h2 class="pdp-accordion-title reveal">En savoir plus</h2>
-    <div class="pdp-acc-item reveal">
-      <button class="pdp-acc-btn" aria-expanded="false"><span>Inspiration</span><span class="pdp-acc-icon" aria-hidden="true"></span></button>
-      <div class="pdp-acc-body"><div class="pdp-acc-content">
-        <p>Rouge Minuit s'inspire de l'univers fruité et rosé de la maison Dior avec Rouge Trafalgar. Nous avons voulu capturer cette explosion de fruits rouges portée par la rose, ce contraste entre la vivacité du départ et la profondeur veloutée du fond.</p>
-        <p>Notre version pousse le contraste plus loin : les fruits rouges sont plus francs, la rose plus présente, et le fond de musc et bois ambré donne un sillage plus sombre, plus nocturne — d'où son nom.</p>
-      </div></div>
-    </div>
-    <div class="pdp-acc-item reveal">
-      <button class="pdp-acc-btn" aria-expanded="false"><span>Notes olfactives</span><span class="pdp-acc-icon" aria-hidden="true"></span></button>
-      <div class="pdp-acc-body"><div class="pdp-acc-content">
-        <div class="pdp-notes-pyramid">
-          <div class="pdp-note-col">
-            <p class="pdp-note-label">Tête</p>
-            <ul class="pdp-note-items"><li>Fruits rouges</li><li>Cerise</li><li>Baie rose</li></ul>
-          </div>
-          <div class="pdp-note-col">
-            <p class="pdp-note-label">Cœur</p>
-            <ul class="pdp-note-items"><li>Rose turque</li><li>Rose bulgare</li></ul>
-          </div>
-          <div class="pdp-note-col">
-            <p class="pdp-note-label">Fond</p>
-            <ul class="pdp-note-items"><li>Musc</li><li>Bois ambré</li></ul>
-          </div>
-        </div>
-      </div></div>
-    </div>
-    <div class="pdp-acc-item reveal">
-      <button class="pdp-acc-btn" aria-expanded="false"><span>Conseils d'application</span><span class="pdp-acc-icon" aria-hidden="true"></span></button>
-      <div class="pdp-acc-body"><div class="pdp-acc-content">
-        <p>Rouge Minuit se porte idéalement sur les poignets et dans le cou. Les notes fruitées s'expriment mieux sur une peau légèrement hydratée — appliquez une crème non parfumée avant la pulvérisation pour prolonger la tenue.</p>
-        <p>Deux pulvérisations suffisent grâce à la concentration de 30 %. Parfait pour les soirées, les dîners et toutes les occasions qui appellent une présence affirmée mais élégante. Le sillage évolue magnifiquement au fil des heures.</p>
-      </div></div>
+    <p class="pdp-eyebrow reveal" style="color:var(--gold)">L'éclipse de rose</p>
+    <h2 class="pdp-showcase-heading reveal">Un rouge qui ne s'éteint pas</h2>
+    <p class="pdp-showcase-sub reveal">Rouge Minuit est un parfum de contrastes. En surface, les fruits rouges éclatent. En dessous, la rose turque et la rose bulgare apportent une profondeur inattendue.</p>
+    <div class="pdp-gallery">
+      <div class="pdp-gallery-item reveal"><img src="../images/rouge-minuit/flacon-debout.webp" alt="Rouge Minuit — flacon debout avec ingrédients" width="800" height="800" loading="lazy"></div>
+      <div class="pdp-gallery-item reveal"><img src="../images/rouge-minuit/flacon-incline.webp" alt="Rouge Minuit — flacon incliné" width="800" height="800" loading="lazy"></div>
+      <div class="pdp-gallery-item reveal"><img src="../images/rouge-minuit/ambiance-ingredients.webp" alt="Rouge Minuit — ingrédients" width="800" height="800" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 <section class="pdp-related">
-  <p class="pdp-eyebrow reveal">Vous aimerez aussi</p>
+  <p class="pdp-eyebrow reveal" style="color:var(--gold)">Vous aimerez aussi</p>
   <h2 class="pdp-related-title reveal">La collection</h2>
   <div class="pdp-related-grid">
     <a href="santal-lunaire.html" class="product-card reveal"><img class="product-card-img" src="../images/santal-lunaire/eclipse.jpg" alt="Santal Lunaire" width="800" height="800" loading="lazy"><h3>Santal Lunaire</h3><p class="product-card-tagline">Boisé, poudré, crémeux</p><p class="product-card-price">50 ml · 30 €</p><span class="product-card-link">Découvrir</span></a>
@@ -192,6 +209,16 @@ document.querySelectorAll('.pdp-acc-btn').forEach(btn=>{
     if(!open){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';btn.setAttribute('aria-expanded','true')}
   });
 });
+document.querySelectorAll('.pdp-hero-thumb').forEach(thumb=>{
+  thumb.addEventListener('click',()=>{
+    const src=thumb.dataset.src,main=document.getElementById('mainImg');
+    main.style.opacity='0';
+    setTimeout(()=>{main.src=src;main.style.opacity='1'},200);
+    document.querySelectorAll('.pdp-hero-thumb').forEach(t=>t.classList.remove('active'));
+    thumb.classList.add('active');
+  });
+});
+document.getElementById('mainImg').style.transition='opacity .2s ease,transform .8s cubic-bezier(.25,.46,.45,.94)';
 if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
   const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
