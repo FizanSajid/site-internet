@@ -9,11 +9,185 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="../marque/logo/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
+<style>
+/* ─── HERO PRODUIT ─── */
+.pdp-hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:8rem 2rem 4rem;
+  background:linear-gradient(180deg,var(--creme) 0%,#f5f0e8 100%);
+  overflow:hidden;
+}
+.pdp-hero-inner{
+  max-width:1100px;width:100%;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.pdp-hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.pdp-hero-img{
+  width:100%;max-width:380px;height:auto;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.08));
+  transition:transform .8s cubic-bezier(.25,.46,.45,.94);
+}
+.pdp-hero-visual:hover .pdp-hero-img{transform:scale(1.02) translateY(-4px)}
+.pdp-hero-info{padding:1rem 0}
+.pdp-eyebrow{
+  font-family:var(--sans);font-size:.55rem;letter-spacing:.3em;font-weight:500;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;
+}
+.pdp-title{
+  font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:300;
+  letter-spacing:.04em;color:var(--noir);line-height:1.1;margin-bottom:.8rem;
+}
+.pdp-tagline{
+  font-family:var(--serif);font-size:clamp(1rem,2vw,1.2rem);font-weight:300;
+  font-style:italic;color:var(--gris);margin-bottom:1.5rem;
+}
+.pdp-meta{
+  display:flex;align-items:center;gap:1.5rem;
+  margin-bottom:1.8rem;padding-bottom:1.8rem;
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+.pdp-price{font-family:var(--serif);font-size:1.8rem;font-weight:400;color:var(--noir)}
+.pdp-volume{font-family:var(--sans);font-size:.6rem;letter-spacing:.15em;font-weight:500;color:var(--gris);text-transform:uppercase}
+.pdp-concentration{
+  display:inline-block;padding:.4rem .8rem;
+  border:1px solid var(--gold);
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.15em;font-weight:600;
+  text-transform:uppercase;color:var(--gold);
+}
+.pdp-desc{
+  font-family:var(--serif);font-size:1rem;font-weight:300;
+  line-height:2;color:var(--gris-dark);margin-bottom:2rem;
+  max-width:420px;
+}
+
+/* ─── SECTION INCLINÉE ─── */
+.pdp-showcase{
+  padding:6rem 2rem;background:var(--noir);overflow:hidden;
+}
+.pdp-showcase-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center;
+}
+.pdp-showcase-img{
+  width:100%;max-width:420px;height:auto;
+  filter:drop-shadow(0 15px 50px rgba(0,0,0,.3));
+}
+.pdp-showcase-text h2{
+  font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:300;
+  letter-spacing:.04em;color:#e8e4de;margin-bottom:1.5rem;line-height:1.3;
+}
+.pdp-showcase-text p{
+  font-family:var(--serif);font-size:.95rem;font-weight:300;
+  line-height:2;color:var(--gris);margin-bottom:1.5rem;
+}
+
+/* ─── NOTES PYRAMIDE ─── */
+.pdp-notes{
+  padding:5rem 2rem;
+  background:linear-gradient(180deg,var(--noir) 0%,#241f1a 100%);
+}
+.pdp-notes-inner{max-width:800px;margin:0 auto;text-align:center}
+.pdp-notes-title{
+  font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:300;
+  letter-spacing:.06em;color:#e8e4de;margin-bottom:3rem;
+}
+.pdp-notes-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+}
+.pdp-note-col{text-align:center;padding:2rem 1rem;border:1px solid rgba(255,255,255,.04)}
+.pdp-note-label{
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.3em;font-weight:600;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;
+}
+.pdp-note-items{list-style:none}
+.pdp-note-items li{
+  font-family:var(--serif);font-size:.95rem;font-weight:300;
+  color:#c4bfb8;line-height:2.2;
+}
+
+/* ─── INGRÉDIENTS ─── */
+.pdp-ingredients{
+  padding:6rem 2rem;
+  background:var(--creme);
+}
+.pdp-ingredients-inner{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.pdp-ingredients-img{
+  width:100%;max-width:450px;height:auto;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.06));
+}
+.pdp-ingredients-text h2{
+  font-family:var(--serif);font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:300;
+  letter-spacing:.04em;color:var(--noir);margin-bottom:1.5rem;line-height:1.3;
+}
+.pdp-ingredients-text p{
+  font-family:var(--serif);font-size:.95rem;font-weight:300;
+  line-height:2;color:var(--gris-dark);margin-bottom:1rem;
+}
+.pdp-ingredients-list{
+  list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;
+}
+.pdp-ingredients-list li{
+  padding:.4rem 1rem;border:1px solid rgba(0,0,0,.08);
+  font-family:var(--sans);font-size:.6rem;letter-spacing:.1em;font-weight:500;
+  text-transform:uppercase;color:var(--gris-dark);
+}
+
+/* ─── DÉTAILS PRODUIT ─── */
+.pdp-details{
+  padding:4rem 2rem;background:var(--creme-dark);
+}
+.pdp-details-inner{
+  max-width:700px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+}
+.pdp-detail{text-align:center;padding:2rem 1rem}
+.pdp-detail-label{
+  font-family:var(--sans);font-size:.5rem;letter-spacing:.25em;font-weight:600;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;
+}
+.pdp-detail-value{
+  font-family:var(--serif);font-size:1.1rem;font-weight:300;color:var(--text);
+}
+
+/* ─── VOUS AIMEREZ ─── */
+.pdp-related{padding:5rem 2rem;background:var(--noir)}
+.pdp-related-title{
+  text-align:center;
+  font-family:var(--serif);font-size:clamp(1.2rem,2.5vw,1.5rem);font-weight:300;
+  letter-spacing:.06em;color:#e8e4de;margin-bottom:3rem;
+}
+.pdp-related-grid{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:800px){
+  .pdp-hero{padding:6rem 1.5rem 3rem;min-height:auto}
+  .pdp-hero-inner{grid-template-columns:1fr;text-align:center;gap:2rem}
+  .pdp-hero-img{max-width:260px;margin:0 auto}
+  .pdp-meta{justify-content:center}
+  .pdp-desc{margin-left:auto;margin-right:auto}
+  .pdp-showcase{padding:4rem 1.5rem}
+  .pdp-showcase-inner{grid-template-columns:1fr;text-align:center;gap:2rem}
+  .pdp-showcase-img{max-width:280px;margin:0 auto}
+  .pdp-notes{padding:4rem 1.5rem}
+  .pdp-notes-grid{grid-template-columns:1fr;gap:1rem}
+  .pdp-ingredients{padding:4rem 1.5rem}
+  .pdp-ingredients-inner{grid-template-columns:1fr;text-align:center;gap:2rem}
+  .pdp-ingredients-img{max-width:300px;margin:0 auto}
+  .pdp-details-inner{grid-template-columns:1fr 1fr}
+  .pdp-related-grid{grid-template-columns:1fr;max-width:300px;gap:1.5rem}
+}
+</style>
 </head>
 <body>
 
-<nav class="nav nav--dark" role="navigation" aria-label="Navigation principale">
-  <a href="../index.html"><img class="nav-logo" src="../marque/logo/embleme-clair.svg" alt="Maison Éclipse"></a>
+<nav class="nav nav--light" role="navigation" aria-label="Navigation principale">
+  <a href="../index.html"><img class="nav-logo" src="../marque/logo/embleme-sombre.svg" alt="Maison Éclipse"></a>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="../collection.html" class="active">Collection</a></li>
@@ -24,32 +198,148 @@
   <div class="nav-overlay"></div>
 </nav>
 
-<section class="product-hero">
-  <div class="product-hero-inner">
-    <img class="product-hero-img reveal" src="../images/santal-lunaire.png" alt="Santal Lunaire" width="220" height="602">
-    <div class="product-hero-info">
-      <p class="section-eyebrow reveal">Extrait de parfum</p>
-      <h1 class="reveal">Santal Lunaire</h1>
-      <p class="product-hero-tagline reveal">Boisé, poudré, crémeux</p>
-      <p class="product-hero-meta reveal">50 ml · Extrait de parfum</p>
-      <p class="product-hero-price reveal">30 €</p>
-      <div class="product-notes reveal">
-        <div class="product-note"><span class="product-note-label">Tête</span><span class="product-note-value">Lys, amyris, notes poudrées</span></div>
-        <div class="product-note"><span class="product-note-label">Cœur</span><span class="product-note-value">Santal de Mysore, ambrette</span></div>
-        <div class="product-note"><span class="product-note-label">Fond</span><span class="product-note-value">Vanille, benjoin, ciste</span></div>
+<!-- ═══ HERO ═══ -->
+<section class="pdp-hero">
+  <div class="pdp-hero-inner">
+    <div class="pdp-hero-visual">
+      <img class="pdp-hero-img reveal" src="../images/santal-lunaire/flacon-face.jpg" alt="Santal Lunaire — flacon avec ingrédients" width="800" height="800">
+    </div>
+    <div class="pdp-hero-info">
+      <p class="pdp-eyebrow reveal">Extrait de parfum · 001</p>
+      <h1 class="pdp-title reveal">Santal<br>Lunaire</h1>
+      <p class="pdp-tagline reveal">Boisé, poudré, crémeux</p>
+      <div class="pdp-meta reveal">
+        <span class="pdp-price">30 €</span>
+        <span class="pdp-volume">50 ml</span>
+        <span class="pdp-concentration">30 %</span>
+      </div>
+      <p class="pdp-desc reveal">Un santal crémeux, enveloppant, presque tactile. Le lys ouvre la lumière, puis le bois de Mysore prend le dessus, chaud et poudré. La vanille et le benjoin prolongent le sillage jusqu'au soir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SHOWCASE ═══ -->
+<section class="pdp-showcase">
+  <div class="pdp-showcase-inner">
+    <div class="reveal">
+      <img class="pdp-showcase-img" src="../images/santal-lunaire/flacon-incline.jpg" alt="Santal Lunaire — vue inclinée" width="800" height="800" loading="lazy">
+    </div>
+    <div class="pdp-showcase-text">
+      <p class="pdp-eyebrow reveal">L'éclipse de douceur</p>
+      <h2 class="reveal">Un santal comme un murmure</h2>
+      <p class="reveal">Il y a des parfums qui s'imposent. Santal Lunaire, lui, s'installe. Comme la lumière tamisée juste avant la nuit, il enveloppe sans étouffer. Le santal de Mysore, cœur de la composition, apporte cette texture crémeuse et poudrée qui reste sur la peau comme un souvenir de chaleur.</p>
+      <p class="reveal">La vanille en fond n'est pas sucrée : elle est sèche, presque fumée, mêlée au benjoin et au ciste. C'est ce qui donne au sillage cette profondeur qui dure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NOTES ═══ -->
+<section class="pdp-notes">
+  <div class="pdp-notes-inner">
+    <p class="pdp-eyebrow reveal">Pyramide olfactive</p>
+    <h2 class="pdp-notes-title reveal">Les notes</h2>
+    <div class="pdp-notes-grid">
+      <div class="pdp-note-col reveal">
+        <p class="pdp-note-label">Notes de tête</p>
+        <ul class="pdp-note-items">
+          <li>Lys</li>
+          <li>Amyris</li>
+          <li>Notes poudrées</li>
+        </ul>
+      </div>
+      <div class="pdp-note-col reveal">
+        <p class="pdp-note-label">Notes de cœur</p>
+        <ul class="pdp-note-items">
+          <li>Santal de Mysore</li>
+          <li>Ambrette</li>
+        </ul>
+      </div>
+      <div class="pdp-note-col reveal">
+        <p class="pdp-note-label">Notes de fond</p>
+        <ul class="pdp-note-items">
+          <li>Vanille</li>
+          <li>Benjoin</li>
+          <li>Ciste</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="product-description">
-  <div class="product-description-inner">
-    <h2 class="reveal">L'éclipse de douceur</h2>
-    <p class="reveal">Santal Lunaire ouvre sur un voile poudré, lumineux comme le premier croissant de lune. Le cœur révèle un santal crémeux, enveloppant, presque tactile. Le fond tient des heures : une vanille sèche mêlée au benjoin, qui laisse sur la peau un sillage chaud et réconfortant.</p>
+<!-- ═══ INGRÉDIENTS ═══ -->
+<section class="pdp-ingredients">
+  <div class="pdp-ingredients-inner">
+    <div class="reveal">
+      <img class="pdp-ingredients-img" src="../images/santal-lunaire/ingredients.jpg" alt="Ingrédients — lys, bois de santal, vanille, ambre" width="800" height="800" loading="lazy">
+    </div>
+    <div class="pdp-ingredients-text">
+      <p class="pdp-eyebrow reveal" style="color:var(--gold);text-align:left">Ingrédients naturels</p>
+      <h2 class="reveal">La matière première</h2>
+      <p class="reveal">Chaque note a été choisie pour sa qualité et sa capacité à durer. Le lys blanc apporte la fraîcheur initiale. Le bois de santal, au cœur de la composition, donne cette onctuosité caractéristique. L'ambre et les gousses de vanille assurent la tenue et la profondeur.</p>
+      <ul class="pdp-ingredients-list reveal">
+        <li>Lys blanc</li>
+        <li>Santal</li>
+        <li>Vanille</li>
+        <li>Ambre</li>
+        <li>Benjoin</li>
+        <li>Amyris</li>
+        <li>Ciste</li>
+        <li>Ambrette</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="product-cta"><a href="../collection.html" class="btn btn--outline-light reveal">Voir la collection</a></section>
+<!-- ═══ DÉTAILS ═══ -->
+<section class="pdp-details">
+  <div class="pdp-details-inner">
+    <div class="pdp-detail reveal">
+      <p class="pdp-detail-label">Concentration</p>
+      <p class="pdp-detail-value">Extrait de parfum 30 %</p>
+    </div>
+    <div class="pdp-detail reveal">
+      <p class="pdp-detail-label">Contenance</p>
+      <p class="pdp-detail-value">50 ml</p>
+    </div>
+    <div class="pdp-detail reveal">
+      <p class="pdp-detail-label">Tenue estimée</p>
+      <p class="pdp-detail-value">10 à 12 heures</p>
+    </div>
+    <div class="pdp-detail reveal">
+      <p class="pdp-detail-label">Famille olfactive</p>
+      <p class="pdp-detail-value">Boisé poudré</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOUS AIMEREZ ═══ -->
+<section class="pdp-related">
+  <p class="pdp-eyebrow reveal">Vous aimerez aussi</p>
+  <h2 class="pdp-related-title reveal">La collection</h2>
+  <div class="pdp-related-grid">
+    <a href="rouge-minuit.html" class="product-card reveal">
+      <img class="product-card-img" src="../images/rouge-minuit.png" alt="Rouge Minuit" width="110" height="301" loading="lazy">
+      <h3>Rouge Minuit</h3>
+      <p class="product-card-tagline">Fruité, rosé, épicé</p>
+      <p class="product-card-price">50 ml · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
+    <a href="cerise-astrale.html" class="product-card reveal">
+      <img class="product-card-img" src="../images/cerise-astrale.png" alt="Cerise Astrale" width="110" height="301" loading="lazy">
+      <h3>Cerise Astrale</h3>
+      <p class="product-card-tagline">Gourmand, cerise, vanille</p>
+      <p class="product-card-price">50 ml · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
+    <a href="peche-soleil.html" class="product-card reveal">
+      <img class="product-card-img" src="../images/peche-soleil.png" alt="Pêche Soleil" width="110" height="301" loading="lazy">
+      <h3>Pêche Soleil</h3>
+      <p class="product-card-tagline">Tropical, sucré, solaire</p>
+      <p class="product-card-price">50 ml · 30 €</p>
+      <span class="product-card-link">Découvrir</span>
+    </a>
+  </div>
+</section>
 
 <footer class="footer">
   <div class="footer-inner">
